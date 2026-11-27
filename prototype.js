@@ -22,16 +22,16 @@
       nav_home: 'Home', nav_india: 'India', nav_karnataka: 'Karnataka', nav_opinion: 'Opinion', nav_sports: 'Sports', nav_business: 'Business', nav_ent: 'Entertainment',
       login: 'Log in', my_account: 'My account ✓', email: 'Email',
       counter_tail: 'Log in for unlimited access', counter_close: 'Dismiss article counter',
-      counter_left: 'articles left', counter_left1: 'article left', counter_last: 'This is your last free article',
+      counter_left: 'free articles left', counter_left1: 'free article left', counter_last: 'Last free article',
       crumbs: 'Home › Sports › <b>Cricket</b>',
       deck: 'A new captain. A new generation. India’s young squad looks ahead to its next chapter.',
       byline: 'By Sidney Kiran &nbsp;·&nbsp; Updated 03 Nov 2026, 09:38 IST',
       hero_label: 'THE NEXT INNINGS', hero_cap: 'CRICKET · INDIA IN ENGLAND',
-      free_account: 'FREE ACCOUNT', wall_title: 'There’s more to the story.',
-      wall_lede: 'You’ve read your {n} free articles. Enter your mobile number to keep reading {brand} — free.',
+      free_account: 'FREE ACCOUNT', wall_title: 'Log in for unlimited free access',
+      wall_lede: 'You’ve read your {n} free articles. Enter your mobile number to keep reading {brand} - free.',
       wall_lede_login: 'You’ve read your {n} free articles. Log in to keep reading {brand} — free.',
       mobile_number: 'Mobile number', ph_mobile: 'Enter mobile number', err_phone: 'Enter a valid 10-digit mobile number',
-      send_otp_arrow: 'Get OTP', send_otp: 'Send OTP', already_member: 'Already a member?',
+      send_otp_arrow: 'Get OTP', send_otp: 'Get OTP', already_member: 'Already a member?',
       continue_google: 'Continue with Google', or_mobile: 'or use your mobile number',
       wall_hint: 'We’ll text a one-time code — no password, no spam.',
       perks_head: 'What You\'ll Get:', perks: ['Unlimited free articles', 'Join the conversation', 'Newsletters for you'],
@@ -42,21 +42,22 @@
       sections: ['India', 'Karnataka', 'Sports', 'Business', 'Opinion', 'Entertainment', 'Cricket', 'Technology'],
       since: 'SINCE 1948',
       statement: 'Journalism that holds power to account.',
-      statement_sub: 'One quick login for all our publications.',
-      auth_title_mobile: 'Your next story awaits.', auth_title_email: 'Continue with email',
+      statement_sub: '',
+      auth_title_mobile: 'Log in for unlimited free access', auth_title_email: 'Continue with email',
       auth_title_otp_phone: 'Check your phone', auth_title_otp_inbox: 'Check your inbox',
-      auth_intro_mobile: 'Log in or sign up with your mobile number.',
-      ctx_wall: 'Log in to continue reading this article.',
-      auth_intro_email: 'We’ll send a verification code to your inbox.',
+      auth_intro_mobile: '',
+      ctx_wall: '',
+      auth_intro_email: '',
       auth_intro_otp: 'One quick step, and you’re back to the story.',
-      tab_mobile: 'Mobile', otp_hint: 'We\'ll text you a 6-digit code to verify your number.',
+      tab_mobile: 'Mobile', otp_hint: 'We\'ll text you a 6-digit code to verify your number.', email_hint: 'We\'ll send you a 6-digit code to verify your email.',
       email_address: 'Email address', ph_email: 'Enter email id', err_email: 'Enter a valid email address',
-      send_code: 'Send verification code', use_mobile: 'Use mobile number instead', other_ways: 'other ways to log in',
+      send_code: 'Get OTP', use_mobile: 'Use mobile number instead', other_ways: 'other ways to log in',
       google_demo: 'Google sign-in is simulated in this prototype.', demo_continue: 'Continue as demo reader →',
       otp_sent: 'Enter the 6-digit code sent to', edit: 'Edit', err_otp: 'Enter the complete 6-digit code.',
       verify: 'Verify & Continue', resend_q: 'Didn’t get a code?', resend_in: 'Resend in {s}s', resend_code: 'Resend code',
       demo_otp: 'Prototype only · No code is sent. Enter any 6 digits.',
-      consent: 'Receive information on our products and ways to support and enjoy our journalism.',
+      consent: 'Send me updates about our products and offers',
+      wall_consent: 'Send me updates about our products and offers.',
       terms: 'By continuing, you agree to our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.',
       foot: '<b>Your Login, Simplified</b> &nbsp;·&nbsp; One account for DH &amp; Prajavani',
       close_login: 'Close login',
@@ -67,7 +68,7 @@
       nav_home: 'ಮುಖಪುಟ', nav_india: 'ಭಾರತ', nav_karnataka: 'ಕರ್ನಾಟಕ', nav_opinion: 'ಅಭಿಪ್ರಾಯ', nav_sports: 'ಕ್ರೀಡೆ', nav_business: 'ವಾಣಿಜ್ಯ', nav_ent: 'ಮನರಂಜನೆ',
       login: 'ಲಾಗಿನ್', my_account: 'ನನ್ನ ಖಾತೆ ✓', email: 'ಇಮೇಲ್',
       counter_tail: 'ಅನಿಯಮಿತ ಓದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ', counter_close: 'ಲೇಖನ ಎಣಿಕೆ ಮುಚ್ಚಿ',
-      counter_left: 'ಲೇಖನಗಳು ಉಳಿದಿವೆ', counter_left1: 'ಲೇಖನ ಉಳಿದಿದೆ', counter_last: 'ಇದು ನಿಮ್ಮ ಕೊನೆಯ ಉಚಿತ ಲೇಖನ',
+      counter_left: 'ಉಚಿತ ಲೇಖನಗಳು ಉಳಿದಿವೆ', counter_left1: 'ಉಚಿತ ಲೇಖನ ಉಳಿದಿದೆ', counter_last: 'ಕೊನೆಯಉಚಿತ ಲೇಖನ',
       crumbs: 'ಮುಖಪುಟ › ಕ್ರೀಡೆ › <b>ಕ್ರಿಕೆಟ್</b>',
       deck: 'ಹೊಸ ನಾಯಕ. ಹೊಸ ಪೀಳಿಗೆ. ಭಾರತದ ಯುವ ತಂಡ ಮುಂದಿನ ಅಧ್ಯಾಯದತ್ತ ದೃಷ್ಟಿ ನೆಟ್ಟಿದೆ.',
       byline: 'ಸಿಡ್ನಿ ಕಿರಣ್ ಅವರಿಂದ &nbsp;·&nbsp; ನವೀಕರಣ 03 ನವೆಂ 2026, 09:38 IST',
@@ -76,7 +77,7 @@
       wall_lede: 'ನೀವು ನಿಮ್ಮ {n} ಉಚಿತ ಲೇಖನಗಳನ್ನು ಓದಿದ್ದೀರಿ. {brand} ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ — ಉಚಿತ.',
       wall_lede_login: 'ನೀವು ನಿಮ್ಮ {n} ಉಚಿತ ಲೇಖನಗಳನ್ನು ಓದಿದ್ದೀರಿ. {brand} ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ — ಉಚಿತ.',
       mobile_number: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', ph_mobile: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ', err_phone: 'ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',
-      send_otp_arrow: 'OTP ಪಡೆಯಿರಿ', send_otp: 'OTP ಕಳುಹಿಸಿ', already_member: 'ಈಗಾಗಲೇ ಸದಸ್ಯರೇ?',
+      send_otp_arrow: 'OTP ಪಡೆಯಿರಿ', send_otp: 'OTP ಪಡೆಯಿರಿ', already_member: 'ಈಗಾಗಲೇ ಸದಸ್ಯರೇ?',
       continue_google: 'Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ', or_mobile: 'ಅಥವಾ ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ',
       wall_hint: 'ಒಂದು-ಬಾರಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ — ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ, ಸ್ಪ್ಯಾಮ್ ಇಲ್ಲ.',
       perks_head: 'ನಿಮಗೆ ಸಿಗುವುದು:', perks: ['ಅನಿಯಮಿತ ಉಚಿತ ಲೇಖನಗಳು', 'ಚರ್ಚೆಯಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಿ', 'ನಿಮಗಾಗಿ ಸುದ್ದಿಪತ್ರಗಳು'],
@@ -86,22 +87,23 @@
       explore_title: 'ಒಂದು ಲಾಗಿನ್. ಇಡೀ ಪತ್ರಿಕೆ.',
       sections: ['ಭಾರತ', 'ಕರ್ನಾಟಕ', 'ಕ್ರೀಡೆ', 'ವಾಣಿಜ್ಯ', 'ಅಭಿಪ್ರಾಯ', 'ಮನರಂಜನೆ', 'ಕ್ರಿಕೆಟ್', 'ತಂತ್ರಜ್ಞಾನ'],
       since: '1948 ರಿಂದ',
-      statement: 'ಅಧಿಕಾರವನ್ನು ಪ್ರಶ್ನಿಸುವ ಪತ್ರಿಕೋದ್ಯಮ.',
-      statement_sub: 'ನಮ್ಮ ಎಲ್ಲಾ ಪ್ರಕಟಣೆಗಳಿಗೆ ಒಂದು ತ್ವರಿತ ಲಾಗಿನ್.',
-      auth_title_mobile: 'ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ.', auth_title_email: 'ಇಮೇಲ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ',
+      statement: 'ಅಧಿಕಾರಸ್ಥರನ್ನು ಹೊಣೆಗಾರರನ್ನಾಗಿಸುವ ಪತ್ರಿಕೋದ್ಯಮ.',
+      statement_sub: '',
+      auth_title_mobile: 'ಅಪರಿಮಿತ ಉಚಿತ ಪ್ರವೇಶಕ್ಕೆ ಲಾಗಿನ್ ಮಾಡಿ', auth_title_email: 'ಇಮೇಲ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ',
       auth_title_otp_phone: 'ನಿಮ್ಮ ಫೋನ್ ನೋಡಿ', auth_title_otp_inbox: 'ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ',
-      auth_intro_mobile: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ ಅಥವಾ ಸೈನ್ ಅಪ್ ಮಾಡಿ.',
-      ctx_wall: 'ಈ ಲೇಖನವನ್ನು ಓದಲು ಲಾಗಿನ್ ಮಾಡಿ.',
-      auth_intro_email: 'ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪರಿಶೀಲನಾ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
+      auth_intro_mobile: '',
+      ctx_wall: '',
+      auth_intro_email: '',
       auth_intro_otp: 'ಒಂದು ಪುಟ್ಟ ಹೆಜ್ಜೆ, ಮತ್ತೆ ಕಥೆಗೆ ಮರಳಿ.',
-      tab_mobile: 'ಮೊಬೈಲ್', otp_hint: 'ನಿಮ್ಮ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಲು 6-ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
+      tab_mobile: 'ಮೊಬೈಲ್', otp_hint: 'ನಿಮ್ಮ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಲು 6-ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.', email_hint: 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಲು 6 ಅಂಕಿಗಳ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
       email_address: 'ಇಮೇಲ್ ವಿಳಾಸ', ph_email: 'ಇಮೇಲ್ ಐಡಿ ನಮೂದಿಸಿ', err_email: 'ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ',
-      send_code: 'ಪರಿಶೀಲನಾ ಕೋಡ್ ಕಳುಹಿಸಿ', use_mobile: 'ಬದಲಿಗೆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ', other_ways: 'ಲಾಗಿನ್ ಮಾಡಲು ಇತರ ಮಾರ್ಗಗಳು',
+      send_code: 'OTP ಪಡೆಯಿರಿ', use_mobile: 'ಬದಲಿಗೆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ', other_ways: 'ಲಾಗಿನ್ ಮಾಡಲು ಇತರ ಮಾರ್ಗಗಳು',
       google_demo: 'ಈ ಪ್ರೊಟೊಟೈಪ್‌ನಲ್ಲಿ Google ಸೈನ್-ಇನ್ ಅನುಕರಣೆಯಾಗಿದೆ.', demo_continue: 'ಡೆಮೊ ಓದುಗರಾಗಿ ಮುಂದುವರಿಯಿರಿ →',
-      otp_sent: 'ಈ ಸಂಖ್ಯೆಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ', edit: 'ಬದಲಿಸಿ', err_otp: 'ಪೂರ್ಣ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.',
+      otp_sent: 'ಈ ಸಂಖ್ಯೆಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ', otp_sent_email: 'ಈ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ', edit: 'ಬದಲಿಸಿ', err_otp: 'ಪೂರ್ಣ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.',
       verify: 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮುಂದುವರಿಯಿರಿ', resend_q: 'ಕೋಡ್ ಸಿಗಲಿಲ್ಲವೇ?', resend_in: '{s} ಸೆ.ನಲ್ಲಿ ಮರುಕಳುಹಿಸಿ', resend_code: 'ಕೋಡ್ ಮರುಕಳುಹಿಸಿ',
       demo_otp: 'ಪ್ರೊಟೊಟೈಪ್ ಮಾತ್ರ · ಯಾವ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಯಾವುದೇ 6 ಅಂಕಿ ನಮೂದಿಸಿ.',
-      consent: 'ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಹಾಗೂ ನಮ್ಮ ಪತ್ರಿಕೋದ್ಯಮವನ್ನು ಬೆಂಬಲಿಸಲು ಮತ್ತು ಆನಂದಿಸಲು ಇರುವ ಮಾರ್ಗಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.',
+      consent: 'ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಕೊಡುಗೆಗಳ ಬಗ್ಗೆ ನನಗೆ ಮಾಹಿತಿ ಕಳುಹಿಸಿ',
+      wall_consent: 'ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಹಾಗೂ ನಮ್ಮ ಪತ್ರಿಕೋದ್ಯಮವನ್ನು ಬೆಂಬಲಿಸಲು ಮತ್ತು ಆನಂದಿಸಲು ಇರುವ ಮಾರ್ಗಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.',
       terms: 'ಮುಂದುವರಿಯುವ ಮೂಲಕ, ನೀವು ನಮ್ಮ <a href="#">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</a> ಹಾಗೂ <a href="#">ಗೌಪ್ಯತಾ ನೀತಿ</a>ಗೆ ಒಪ್ಪುತ್ತೀರಿ.',
       foot: '<b>ನಿಮ್ಮ ಲಾಗಿನ್, ಸರಳಗೊಳಿಸಲಾಗಿದೆ</b> &nbsp;·&nbsp; DH ಮತ್ತು ಪ್ರಜಾವಾಣಿಗೆ ಒಂದೇ ಖಾತೆ',
       close_login: 'ಲಾಗಿನ್ ಮುಚ್ಚಿ',
@@ -130,6 +132,138 @@
   }
   let timer, toastTimer, opener;
   const pendingActions = new Map();
+  const entryFields = [
+    { input: 'phoneInput', row: 'phoneRow', errorId: 'phoneErr', button: 'sendOtp', method: 'mobile' },
+    { input: 'wallPhone', row: 'wallPhoneRow', errorId: 'wallPhoneErr', button: 'wallSendOtp', method: 'mobile' },
+    { input: 'emailInput', row: 'emailField', errorId: 'emailErr', button: 'emailContinue', method: 'email' }
+  ];
+  let requestBlockedUntil = 0, requestCooldown;
+  const validEmail = value => value.length <= 254 && /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(value) && !value.split('@')[0].startsWith('.') && !value.split('@')[0].endsWith('.') && !value.split('@')[0].includes('..');
+  function fieldMessage(key) {
+    const kn = brandMeta[state.brand].kn;
+    const messages = kn ? {
+      requiredPhone: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', phoneLength: 'ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',
+      phoneInvalid: 'ಮಾನ್ಯವಾದ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', requiredEmail: 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.',
+      phoneCountry: 'ಭಾರತೀಯ +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗಳನ್ನು ಮಾತ್ರ ಬೆಂಬಲಿಸಲಾಗುತ್ತದೆ.', phoneTooLong: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ 10 ಅಂಕಿಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಿರಬೇಕು.',
+      phoneHint: '',
+      emailInvalid: 'ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.',
+      timeout: 'ಇದು ನಿರೀಕ್ಷೆಗಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      service: 'ಈಗ ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      network: 'ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      rate: 'ಹೆಚ್ಚಿನ ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+    } : {
+      requiredPhone: 'Enter your mobile number.', phoneLength: 'Enter a valid 10-digit mobile number',
+      phoneInvalid: 'Enter a valid Indian mobile number.', requiredEmail: 'Enter your email address.',
+      phoneCountry: 'Only Indian mobile numbers with country code +91 are supported.', phoneTooLong: 'Your mobile number must contain only 10 digits.',
+      phoneHint: '',
+      emailInvalid: 'Enter a valid email address',
+      timeout: 'This is taking longer than expected. Please try again.',
+      service: 'We couldn’t send the code right now. Please try again later.',
+      network: 'We couldn’t send the code. Check your internet connection and try again.',
+      rate: 'Too many attempts. Please try again in {s}s.'
+    };
+    return messages[key].replace('{s}', Math.max(0, Math.ceil((requestBlockedUntil - Date.now()) / 1000)));
+  }
+  function fieldError(field, key) {
+    field.error = key;
+    const error = $(field.errorId);
+    const message = key ? fieldMessage(key) : '';
+    if (error.querySelector('span').textContent !== message) error.querySelector('span').textContent = message;
+    error.querySelector('source').media = brandMeta[state.brand].kn ? '(max-width: 720px)' : 'not all';
+    error.classList.toggle('show', Boolean(key));
+    if (field.method === 'mobile') $(field.input + 'Hint').hidden = Boolean(key) || !fieldMessage('phoneHint');
+    const invalid = Boolean(key && !['network', 'rate', 'timeout', 'service'].includes(key));
+    $(field.row).classList.toggle('err', invalid);
+    $(field.input).setAttribute('aria-invalid', String(invalid));
+  }
+  function refreshEntryButtons() {
+    const blocked = Date.now() < requestBlockedUntil;
+    entryFields.forEach(field => {
+      const input = $(field.input), busy = pendingActions.has($(field.button));
+      const value = input.value.trim();
+      $(field.button).disabled = busy || blocked || (field.method === 'mobile' ? !/^\d{10}$/.test(value) : !validEmail(value));
+      input.disabled = busy;
+      if (field.method === 'mobile') {
+        $(field.input + 'Hint').textContent = fieldMessage('phoneHint');
+        $(field.input + 'Hint').hidden = Boolean(field.error) || !fieldMessage('phoneHint');
+      }
+      $(field.button).setAttribute('aria-busy', String(busy));
+      if (blocked && !busy) fieldError(field, 'rate');
+      else if (field.error === 'rate' && !blocked) fieldError(field, null);
+      else if (field.error) fieldError(field, field.error);
+    });
+  }
+  function normalizePhone(value) {
+    const raw = value.trim();
+    if (/^(?:\+|00)/.test(raw) && !/^(?:\+91|0091)/.test(raw)) return raw;
+    let digits = raw.replace(/\D/g, '');
+    if (/^\+91/.test(raw)) digits = digits.slice(2);
+    else if (/^0091/.test(raw)) digits = digits.slice(4);
+    else if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    return digits;
+  }
+  function phoneError(value) {
+    if (/^(?:\+|00)/.test(value)) return 'phoneCountry';
+    if (value.length > 10) return 'phoneTooLong';
+    if (!/^\d{10}$/.test(value)) return 'phoneLength';
+    return /^[6-9]\d{9}$/.test(value) ? null : 'phoneInvalid';
+  }
+  function requestOtp(field, complete) {
+    const input = $(field.input), button = $(field.button);
+    if (button.disabled) return;
+    input.value = field.method === 'mobile' ? normalizePhone(input.value) : input.value.trim();
+    const value = input.value;
+    const error = field.method === 'mobile'
+      ? (!value ? 'requiredPhone' : phoneError(value))
+      : (!value ? 'requiredEmail' : !validEmail(value) ? 'emailInvalid' : null);
+    fieldError(field, error);
+    if (error) { input.focus(); return; }
+    const scenario = $('requestScenario').value;
+    $('requestScenario').value = 'success';
+    withBusy(button, () => {
+      if (!navigator.onLine || scenario === 'network') fieldError(field, 'network');
+      else if (scenario === 'timeout' || scenario === 'service') fieldError(field, scenario);
+      else if (scenario === 'rate') {
+        requestBlockedUntil = Date.now() + 30000;
+        fieldError(field, 'rate');
+        clearInterval(requestCooldown);
+        requestCooldown = setInterval(() => {
+          refreshEntryButtons();
+          if (Date.now() >= requestBlockedUntil) clearInterval(requestCooldown);
+        }, 1000);
+      } else complete(value);
+      refreshEntryButtons();
+    }, scenario === 'timeout' ? 10000 : 900);
+    refreshEntryButtons();
+  }
+  entryFields.forEach(field => {
+    $(field.errorId).replaceChildren($('fieldErrorTemplate').content.cloneNode(true));
+    const input = $(field.input);
+    input.addEventListener('input', () => {
+      if (field.method === 'mobile') input.value = normalizePhone(input.value);
+      const error = field.method === 'mobile' ? phoneError(input.value) : null;
+      fieldError(field, ['phoneCountry', 'phoneTooLong'].includes(error) ? error : null);
+      refreshEntryButtons();
+    });
+    input.addEventListener('blur', () => {
+      if (input.disabled) return;
+      const value = input.value.trim();
+      // Leave untouched/empty fields quiet; explain incomplete entries after leaving them.
+      if (!value) return;
+      if (field.method === 'email') {
+        input.value = value;
+        if (!validEmail(value)) fieldError(field, 'emailInvalid');
+      } else fieldError(field, phoneError(value));
+      refreshEntryButtons();
+    });
+    if (field.method === 'mobile') input.addEventListener('paste', e => {
+      const pasted = e.clipboardData.getData('text');
+      e.preventDefault();
+      const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? start;
+      input.value = input.value.slice(0, start) + pasted + input.value.slice(end);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
   const locked = () => !state.signedIn && state.article >= FREE_LIMIT;
   function render() {
     const meta = brandMeta[state.brand], kn = meta.kn;
@@ -168,6 +302,9 @@
     $('splashSince').textContent = d.since;
     $('splashStatement').textContent = d.statement;
     $('splashStatementSub').textContent = d.statement_sub;
+    $('wallCarouselSince').textContent = d.since;
+    $('wallCarouselStatement').textContent = d.statement;
+    $('wallCarousel').setAttribute('aria-label', kn ? 'ನಮ್ಮ ಕಥೆ' : 'Our story');
     $('wallLede').textContent = (formVersion ? d.wall_lede : d.wall_lede_login).replace('{brand}', d.brand_name).replace('{n}', FREE_LIMIT);
     $('perkList').innerHTML = d.perks.map(p => `<li><span aria-hidden="true">✓</span><span>${p}</span></li>`).join('');
     $('relatedGrid').innerHTML = (kn ? kannadaHeadlines : headlines).slice(1).map(h => `<button class="rel-card" data-next="1"><div class="thumb"></div><div class="t">${h}</div></button>`).join('');
@@ -189,6 +326,7 @@
     body.querySelectorAll('p').forEach((paragraph, index) => {
       paragraph.hidden = locked() && index > 0;
     });
+    refreshEntryButtons();
   }
   // The overlay is the single scroll view. Its height follows the space above
   // the keyboard; the complete dialog scrolls together while the article stays locked.
@@ -290,8 +428,10 @@
       btn.disabled = false;
     });
     pendingActions.clear();
+    refreshEntryButtons();
+    refreshOtpControls();
   }
-  function withBusy(btn, done) {
+  function withBusy(btn, done, delay = 900) {
     if (btn.classList.contains('btn-loading')) return;
     btn.classList.add('btn-loading'); btn.disabled = true;
     const timeout = setTimeout(() => {
@@ -299,7 +439,7 @@
       pendingActions.delete(btn);
       btn.classList.remove('btn-loading'); btn.disabled = false;
       done();
-    }, 900);
+    }, delay);
     pendingActions.set(btn, timeout);
   }
   function setMethod(method) {
@@ -315,6 +455,8 @@
     $('authIntro').textContent = (state.loginContext && L()[state.loginContext]) || (method === 'mobile' ? L().auth_intro_mobile : L().auth_intro_email);
     document.querySelectorAll('.err-msg').forEach(el => el.classList.remove('show'));
     document.querySelectorAll('.err').forEach(el => el.classList.remove('err'));
+    entryFields.forEach(field => fieldError(field, null));
+    refreshEntryButtons();
     clearInterval(timer);
   }
   // `source` picks the context line shown under the title (a key into the i18n strings); omit for the generic login.
@@ -343,14 +485,9 @@
     show('loginOverlay', inputs[0]);
     otp(target);
   }
-  $('wallPhone').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); $('wallPhoneErr').classList.remove('show'); $('wallPhoneRow').classList.remove('err'); };
   $('wallPhone').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('wallSendOtp').click(); } };
   $('wallSendOtp').onclick = () => {
-    const number = $('wallPhone').value;
-    const valid = /^\d{10}$/.test(number);
-    $('wallPhoneErr').classList.toggle('show', !valid);
-    $('wallPhoneRow').classList.toggle('err', !valid);
-    if (valid) withBusy($('wallSendOtp'), () => openOtpStep('mobile', number, '+91 ' + number.slice(0, 5) + ' ' + number.slice(5)));
+    requestOtp(entryFields[1], number => openOtpStep('mobile', number, '+91 ' + number.slice(0, 5) + ' ' + number.slice(5)));
   };
   $('wallGoogle').onclick = success;
   $('wallGooglePrimary').onclick = success;
@@ -390,64 +527,154 @@
   $('emailOption').onclick = () => { setMethod('email'); $('emailInput').focus(); };
   $('mobileSwitch').onclick = () => { setMethod('mobile'); $('phoneInput').focus(); };
   const inputs = [...$('otpBoxes').querySelectorAll('input')];
-  function clearCode() { inputs.forEach(i => i.value = ''); $('otpErr').classList.remove('show'); }
+  const otpSessions = new Map();
+  let activeChallenge = null, otpErrorKey = null, resendErrorKey = null;
+  ['otpErr', 'otpResendErr'].forEach(id => $(id).replaceChildren($('fieldErrorTemplate').content.cloneNode(true)));
+  inputs.forEach(input => { input.setAttribute('aria-describedby', 'otpErr'); input.autocomplete = 'one-time-code'; });
+  function otpMessage(key) {
+    const messages = brandMeta[state.brand].kn ? {
+      incomplete: 'ಪೂರ್ಣ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.', incorrect: 'ನೀವು ನಮೂದಿಸಿದ ಕೋಡ್ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      expired: 'ಈ ಕೋಡ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸ ಕೋಡ್ ಪಡೆಯಿರಿ.',
+      verifyLimit: 'ಹೆಚ್ಚಿನ ತಪ್ಪು ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      network: 'ಕೋಡ್ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      timeout: 'ಪರಿಶೀಲನೆ ನಿರೀಕ್ಷೆಗಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      service: 'ಈಗ ಕೋಡ್ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      resendFailed: 'ಹೊಸ ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      resendLimit: 'ಹೆಚ್ಚಿನ ಕೋಡ್ ವಿನಂತಿಗಳು ಬಂದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+    } : {
+      incomplete: 'Enter the complete 6-digit code.', incorrect: 'The code you entered is incorrect. Try again.',
+      expired: 'This code has expired. Request a new one.',
+      verifyLimit: 'Too many incorrect attempts. Please try again in {s}s.',
+      network: 'We couldn’t verify the code. Check your connection and try again.',
+      timeout: 'Verification is taking longer than expected. Please try again.',
+      service: 'We couldn’t verify the code right now. Please try again later.',
+      resendFailed: 'We couldn’t send a new code. Please try again.',
+      resendLimit: 'Too many code requests. Please try again in {s}s.'
+    };
+    const until = key === 'verifyLimit' ? activeChallenge?.verifyBlockedUntil : activeChallenge?.resendBlockedUntil;
+    return messages[key].replace('{s}', Math.max(0, Math.ceil(((until || 0) - Date.now()) / 1000)));
+  }
+  function renderOtpError(id, key) {
+    const el = $(id), message = key ? otpMessage(key) : '';
+    if (el.querySelector('span').textContent !== message) el.querySelector('span').textContent = message;
+    el.querySelector('source').media = brandMeta[state.brand].kn ? '(max-width: 720px)' : 'not all';
+    el.classList.toggle('show', Boolean(key));
+  }
+  function refreshOtpControls() {
+    const busy = pendingActions.has($('verifyOtp')) || pendingActions.has($('resendLink'));
+    const now = Date.now(), c = activeChallenge;
+    if (c && now >= c.verifyBlockedUntil && otpErrorKey === 'verifyLimit') { otpErrorKey = null; c.attempts = 0; }
+    if (c && now >= c.resendBlockedUntil && resendErrorKey === 'resendLimit') resendErrorKey = null;
+    if (c && now >= c.expiresAt && !busy && !['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = 'expired';
+    const blocked = Boolean(c && now < c.verifyBlockedUntil);
+    $('verifyOtp').disabled = !c || busy || blocked || now >= c.expiresAt || !inputs.every(i => /^\d$/.test(i.value));
+    inputs.forEach(input => {
+      input.disabled = busy;
+      input.setAttribute('aria-invalid', String(['incomplete', 'incorrect', 'expired'].includes(otpErrorKey)));
+    });
+    $('otpEdit').disabled = busy;
+    const resendWait = c ? Math.max(0, Math.ceil((Math.max(c.resendReadyAt, c.resendBlockedUntil) - now) / 1000)) : 0;
+    $('resendLink').disabled = !c || busy || resendWait > 0;
+    if (!pendingActions.has($('resendLink'))) $('resendLink').textContent = resendWait > 0 ? L().resend_in.replace('{s}', resendWait) : L().resend_code;
+    ['verifyOtp', 'resendLink'].forEach(id => $(id).setAttribute('aria-busy', String(pendingActions.has($(id)))));
+    renderOtpError('otpErr', otpErrorKey);
+    renderOtpError('otpResendErr', resendErrorKey);
+  }
+  function clearCode() { inputs.forEach(i => i.value = ''); otpErrorKey = null; refreshOtpControls(); }
   function countdown() {
     clearInterval(timer);
-    let remaining = 30;
-    const button = $('resendLink');
-    const update = () => { button.disabled = remaining > 0; button.textContent = remaining > 0 ? L().resend_in.replace('{s}', remaining) : L().resend_code; };
-    update();
-    timer = setInterval(() => { remaining--; update(); if (!remaining) clearInterval(timer); }, 1000);
+    refreshOtpControls();
+    timer = setInterval(refreshOtpControls, 1000);
   }
   function otp(target) {
+    const key = state.method + ':' + target;
+    if (!otpSessions.has(key)) otpSessions.set(key, { attempts: 0, verifyBlockedUntil: 0, resendBlockedUntil: 0, resends: [] });
+    activeChallenge = otpSessions.get(key);
+    activeChallenge.expiresAt = Date.now() + 5 * 60 * 1000;
+    activeChallenge.resendReadyAt = Date.now() + 30000;
+    otpErrorKey = Date.now() < activeChallenge.verifyBlockedUntil ? 'verifyLimit' : null;
+    resendErrorKey = Date.now() < activeChallenge.resendBlockedUntil ? 'resendLimit' : null;
+    inputs.forEach(i => i.value = '');
+    $('otpResendStatus').hidden = true;
     $('otpTarget').textContent = target;
+    document.querySelector('[data-i18n="otp_sent"]').textContent = state.method === 'email' ? (L().otp_sent_email || L().otp_sent) : L().otp_sent;
     $('stepEnter').classList.add('grid-hidden');
     $('stepOtp').classList.remove('grid-hidden');
     $('authTitle').textContent = state.method === 'mobile' ? L().auth_title_otp_phone : L().auth_title_otp_inbox;
     $('authIntro').textContent = L().auth_intro_otp;
-    clearCode();
     countdown(); inputs[0].focus({ preventScroll: true });
     updateLoginViewport(true);
   }
-  $('phoneInput').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); $('phoneErr').classList.remove('show'); $('phoneRow').classList.remove('err'); };
   $('sendOtp').onclick = () => {
-    const number = $('phoneInput').value;
-    const valid = /^\d{10}$/.test(number);
-    $('phoneErr').classList.toggle('show', !valid);
-    $('phoneRow').classList.toggle('err', !valid);
-    $('phoneInput').setAttribute('aria-invalid', String(!valid));
-    if (valid) withBusy($('sendOtp'), () => otp('+91 ' + number.slice(0, 5) + ' ' + number.slice(5)));
+    requestOtp(entryFields[0], number => otp('+91 ' + number.slice(0, 5) + ' ' + number.slice(5)));
   };
   $('emailContinue').onclick = () => {
-    const email = $('emailInput').value.trim();
-    const valid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-    $('emailErr').classList.toggle('show', !valid);
-    $('emailField').classList.toggle('err', !valid);
-    if (valid) withBusy($('emailContinue'), () => otp(email));
+    requestOtp(entryFields[2], email => otp(email));
   };
   $('otpEdit').onclick = () => { setMethod(state.method); $(state.method === 'mobile' ? 'phoneInput' : 'emailInput').focus(); };
   inputs.forEach((input, index) => {
     input.setAttribute('aria-label', `Verification code digit ${index + 1}`);
-    input.oninput = () => { input.value = input.value.replace(/\D/g, '').slice(-1); $('otpErr').classList.remove('show'); if (input.value && index < 5) inputs[index + 1].focus(); if (inputs.every(i => i.value)) verify(); };
+    input.oninput = () => { input.value = input.value.replace(/\D/g, '').slice(-1); if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null; $('otpResendStatus').hidden = true; refreshOtpControls(); if (input.value && index < 5) inputs[index + 1].focus(); };
     input.onkeydown = e => { if (e.key === 'Backspace' && !input.value && index > 0) inputs[index - 1].focus(); };
-    input.onpaste = e => { e.preventDefault(); const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); clearCode(); [...digits].forEach((digit, i) => inputs[i].value = digit); inputs[Math.min(digits.length, 5)].focus(); if (inputs.every(i => i.value)) verify(); };
+    input.onpaste = e => { e.preventDefault(); const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); inputs.forEach(i => i.value = ''); [...digits].forEach((digit, i) => inputs[i].value = digit); if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null; refreshOtpControls(); inputs[Math.min(digits.length, 5)].focus(); };
+    input.onblur = e => { if (!e.relatedTarget?.closest('#otpBoxes') && !pendingActions.size && inputs.some(i => i.value) && !inputs.every(i => i.value) && !otpErrorKey) { otpErrorKey = 'incomplete'; refreshOtpControls(); } };
   });
-  $('resendLink').onclick = () => { clearCode(); countdown(); inputs[0].focus(); toast(L().toast_resent); };
+  $('resendLink').onclick = () => {
+    if ($('resendLink').disabled || !activeChallenge) return;
+    const scenario = $('otpResendScenario').value, c = activeChallenge;
+    $('otpResendScenario').value = 'success'; resendErrorKey = null; $('otpResendStatus').hidden = true;
+    withBusy($('resendLink'), () => {
+      c.resends = c.resends.filter(time => Date.now() - time < 5 * 60 * 1000);
+      if (!navigator.onLine || scenario === 'resendFailed') resendErrorKey = 'resendFailed';
+      else if (scenario === 'resendLimit' || c.resends.length >= 3) {
+        c.resendBlockedUntil = Math.max(Date.now() + 60000, (c.resends[0] || Date.now()) + (c.resends.length >= 3 ? 5 * 60 * 1000 : 60000));
+        resendErrorKey = 'resendLimit';
+      } else {
+        c.resends.push(Date.now()); c.expiresAt = Date.now() + 5 * 60 * 1000; c.resendReadyAt = Date.now() + 30000;
+        inputs.forEach(i => i.value = '');
+        otpErrorKey = Date.now() < c.verifyBlockedUntil ? 'verifyLimit' : null;
+        $('otpResendStatus').textContent = L().toast_resent; $('otpResendStatus').hidden = false;
+        toast(L().toast_resent); inputs[0].focus();
+      }
+      refreshOtpControls();
+    });
+    refreshOtpControls();
+  };
+  $('otpSkipCountdown').onclick = () => { if (activeChallenge && !pendingActions.size) { activeChallenge.resendReadyAt = 0; refreshOtpControls(); } };
   function toast(message) { $('toastMsg').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 4000); }
   function success() { state.signedIn = true; hideDialogs(true); render(); toast(L().toast_login); }
   function verify() {
-    if (inputs.every(i => /^\d$/.test(i.value))) withBusy($('verifyOtp'), success);
-    else {
-      clearCode();
-      $('otpErr').classList.add('show');
-      inputs[0].focus({ preventScroll: true });
-      updateLoginViewport(true);
-    }
+    if (!activeChallenge || pendingActions.has($('verifyOtp')) || pendingActions.has($('resendLink'))) return;
+    if (Date.now() < activeChallenge.verifyBlockedUntil) { otpErrorKey = 'verifyLimit'; refreshOtpControls(); return; }
+    if (Date.now() >= activeChallenge.expiresAt) { otpErrorKey = 'expired'; refreshOtpControls(); return; }
+    if (!inputs.every(i => /^\d$/.test(i.value))) { otpErrorKey = 'incomplete'; refreshOtpControls(); return; }
+    const scenario = $('otpVerifyScenario').value, code = inputs.map(i => i.value).join(''), c = activeChallenge;
+    $('otpVerifyScenario').value = 'normal'; otpErrorKey = null; $('otpResendStatus').hidden = true;
+    withBusy($('verifyOtp'), () => {
+      if (!navigator.onLine || scenario === 'network') otpErrorKey = 'network';
+      else if (['timeout', 'service'].includes(scenario)) otpErrorKey = scenario;
+      else if (scenario === 'expired' || Date.now() >= c.expiresAt) { c.expiresAt = Date.now(); otpErrorKey = 'expired'; }
+      else if (scenario === 'verifyLimit') { c.verifyBlockedUntil = Date.now() + 30000; otpErrorKey = 'verifyLimit'; }
+      else if (scenario === 'incorrect' || code !== '123456') {
+        c.attempts++;
+        if (c.attempts >= 3) { c.verifyBlockedUntil = Date.now() + 30000; otpErrorKey = 'verifyLimit'; }
+        else otpErrorKey = 'incorrect';
+      } else { c.attempts = 0; success(); }
+      refreshOtpControls(); updateLoginViewport(true);
+    }, scenario === 'timeout' ? 10000 : 900);
+    refreshOtpControls();
   }
   $('verifyOtp').onclick = verify;
   $('googleBtn').onclick = success;
   $('googlePrimaryBtn').onclick = success;
-  function prefillDemo() { $('phoneInput').value = ''; $('emailInput').value = ''; $('wallPhone').value = ''; } // start empty; any 10-digit number and any 6-digit OTP are accepted
+  function prefillDemo() {
+    otpSessions.clear(); activeChallenge = null; otpErrorKey = null; resendErrorKey = null;
+    $('otpVerifyScenario').value = 'normal'; $('otpResendScenario').value = 'success';
+    requestBlockedUntil = 0; clearInterval(requestCooldown);
+    $('requestScenario').value = 'success';
+    entryFields.forEach(field => { $(field.input).value = ''; fieldError(field, null); });
+    refreshEntryButtons();
+  } // valid Indian mobile numbers and any 6-digit OTP are accepted
   $('resetBtn').onclick = () => { state.article = 0; state.signedIn = false; state.dismissed = false; hideDialogs(); setMethod('mobile'); prefillDemo(); document.querySelectorAll('.js-consent').forEach(c => c.checked = true); $('toast').classList.remove('show'); window.scrollTo({ top: 0 }); armReveal(); render(); };
   // Prototype shortcut: jump straight to the locked inline login wall.
   $('wallJumpBtn').onclick = () => { state.signedIn = false; state.dismissed = false; state.article = FREE_LIMIT; state.revealed = true; hideDialogs(); render(); $('articleWall').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -468,6 +695,24 @@
   function revealCounter() { if (state.revealed) return; state.revealed = true; window.removeEventListener('scroll', onScroll); render(); }
   function onScroll() { if (window.scrollY > 420) revealCounter(); }
   function armReveal() { state.revealed = false; window.removeEventListener('scroll', onScroll); window.addEventListener('scroll', onScroll, { passive: true }); }
+  // Automatically crossfade the desktop images every six seconds.
+  const wallCarousel = $('wallCarousel');
+  const wallSlides = [...wallCarousel.querySelectorAll('.wall-slide')];
+  const carouselMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let wallSlideIndex = 0;
+  let wallCarouselLastChange = Date.now();
+  setInterval(() => {
+    const rect = wallCarousel.getBoundingClientRect();
+    if (document.hidden || carouselMotion.matches || rect.width === 0 || rect.bottom <= 0 || rect.top >= innerHeight) {
+      wallCarouselLastChange = Date.now();
+      return;
+    }
+    if (Date.now() - wallCarouselLastChange >= 6000) {
+      wallSlideIndex = (wallSlideIndex + 1) % wallSlides.length;
+      wallSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === wallSlideIndex));
+      wallCarouselLastChange = Date.now();
+    }
+  }, 1000);
   prefillDemo();
   armReveal();
   render();

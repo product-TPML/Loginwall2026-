@@ -7,11 +7,17 @@ Open `index.html` in a browser. No installation or server is required.
 - The first article is already open. The bottom sheet shows two articles remaining.
 - Use **Read next article** to finish the three-article allowance. Article four keeps its opening half visible, fades the preview into an inline login wall, and hides the remaining paragraphs until login.
 - The wall stays inside the article on desktop and mobile. Its login button opens the desktop popup or mobile bottom sheet; closing that form leaves the article locked. Successful login reveals the remaining text.
-- Log in using any 10-digit mobile number and any 6-digit OTP. No SMS is sent.
-- Email uses the same demo flow (any 6-digit code). Google offers an explicitly simulated sign-in.
+- Get OTP starts disabled. Enter a 10-digit Indian mobile number starting with 6–9, or a valid email address, to request a code. Use **123456** to complete the demo. No SMS is sent.
+- Phone fields accept pasted numbers with spaces or +91. Email addresses are trimmed; invalid entries show inline, accessible errors after leaving the field. Editing clears validation errors.
+- Use **Next OTP request** in the prototype controls before opening login to simulate a network failure or a 30-second request limit. Each selection applies once. Network failures preserve the value for retry; request limits apply across phone/email and the inline wall. Restart clears the limit. Actual browser offline state also prevents sending.
+- The same control also simulates a 10-second timeout or service unavailable response. Phone fields explain unsupported country codes and overlong entries without truncating pasted digits; invalid Indian number prefixes are checked on blur and submission.
+- The desktop inline wall automatically crossfades heritage images every six seconds. Mobile hides the carousel, uses 16px horizontal padding, and wraps the left-aligned heading and subheading to fit the device width. Phone helper text is hidden for DH and PV; errors use a compact pink background on the dark wall.
+- Email uses the same demo code, **123456**. Google offers an explicitly simulated sign-in.
+- OTP: Verify stays disabled until all six digits are entered. Code paste and auto-advance are supported; submitting is explicit. Three incorrect attempts cause a 30-second verification lock; codes expire after five minutes. Resend starts a 30-second countdown, and a fourth successful-code request within five minutes is rate-limited. Editing a recipient preserves its existing limits until Restart.
+- Open **Prototype controls** in the OTP screen to simulate incorrect/expired codes, verification limits, network failure, timeout, unavailable service, resend failure or resend limits. **Enable resend now (demo)** skips only the ordinary resend countdown, not rate limits. Verification and resend show loading indicators, block duplicate actions and preserve entered codes on request failures; a successful resend clears the digits and confirms the new code.
 - Use **Restart** to return to the guest experience.
 - At widths of 720px or below, login becomes a bottom sheet. Desktop uses a popup.
 
-This is a browser-local interaction prototype, not production authentication or access control. Refreshing resets the session. Prajavani includes Kannada sample headlines and article text; authentication copy is currently English.
+This is a browser-local interaction prototype, not production authentication or access control. Refreshing resets the session. Prajavani includes Kannada sample headlines, article text and authentication messages.
 
-The supplied Figma file informed the colors, split login layout, counter, and dark login wall. Network restrictions prevented downloading its original artwork, so logos and decorative artwork are approximations. JavaScript syntax and state transitions were checked; rendered desktop/mobile browser verification could not be completed in this environment.
+The supplied Figma file informed the colors, split login layout, counter and dark login wall. Brand logos, heritage photos, error icons and Kannada fonts are served from local assets. JavaScript syntax and the desktop/mobile interaction flows were checked in the browser.
