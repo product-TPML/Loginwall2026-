@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `313c09d` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-11-30, at commit `304f5f1`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -248,14 +248,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-11-30:** Added a constant 60% brand-colour tint over the login modal images. Made the dark gradient lighter so the colour shows. The image crossfade hasn't changed.
-  - Affects: the login modal for all brands and versions, on desktop and mobile. The inline wall carousel hasn't changed
-  - Checked: all four images for each brand in headless Chrome, at 1280px and 390px wide. Ignoring the brightest 1% of pixels behind each item, the lowest contrast with white was 4.9:1 for "SINCE" text, 6.8:1 for taglines (desktop only) and 4.2:1 for logos (based on the whole logo area). Image changes were checked on DH mobile by pausing the animation at four points. Not tested on a real phone
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-11-30 | Added a constant 60% brand-colour tint over the login modal images and made the dark gradient lighter. The crossfade didn't change. Testing notes are in the commit message | `304f5f1` |
 | 2026-11-30 | Kept Get OTP and Verify enabled, with errors shown when selected. Added OTP auto-submit and one-Backspace clearing for wrong codes. Limited phone numbers to 10 digits, made OTP entry sequential and fixed the cursor after a resend. Added `context.md` and updated the README. Testing notes are in the commit message | `313c09d` |
 | 2026-11-27 | Updated the login wall, phone validation and OTP states, and added error icons | `8ea3b8e` |
 | 2026-11-20 | Moved error styles to `prototype.css` to avoid caching problems. Removed the "Already a member" line and the space reserved for errors | `817440e`, `4102f73` |
