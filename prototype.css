@@ -97,7 +97,7 @@ body[data-brand="pv"] .login { min-height: 564px; } /* Kannada copy wraps taller
 @keyframes spFade { 0% { opacity: 0; } 4.5% { opacity: 1; } 22% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
 /* Constant brand tint above the photos, below the scrim, logo and text. Raise the opacity for more
    brand colour, lower it for clearer photos; recheck white text contrast after changing it or the scrim. */
-.splash-photos::after { content: ""; position: absolute; inset: 0; background: var(--brand); opacity: .6; pointer-events: none; }
+.splash-photos::after { content: ""; position: absolute; inset: 0; background: var(--brand); opacity: .4; pointer-events: none; }
 /* readability scrim over the photos (kept light enough for the brand tint to show) */
 .login .splash::before { z-index: 1; opacity: 1; background: linear-gradient(180deg, rgba(10,16,20,.32) 0%, rgba(10,16,20,.25) 42%, rgba(8,13,17,.55) 100%); }
 .login .splash img.blogo { display: block; position: relative; z-index: 2; width: auto; height: auto; }

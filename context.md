@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `304f5f1`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-11-30, at commit `304f5f1` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -99,7 +99,7 @@ Sudha and Mayura **reuse Prajavani's text** except for `brand_name`, `since` and
 | V5 | Google first, then mobile number, then email | Yes | Hidden |
 
 - **Desktop:** every version shows the image carousel instead of the benefits panel. Images change every 6 seconds.
-- **Login modal images:** four images crossfade over 24 seconds. A constant 60% tint in the brand's main colour sits above them, with a dark gradient on top to keep the white text readable. As the images fade, more of the brand colour shows. The inline wall carousel is separate and has no tint.
+- **Login modal images:** four images crossfade over 24 seconds. A constant 40% tint in the brand's main colour sits above them, with a dark gradient on top to help keep the white text readable (see I-09). As the images fade, more of the brand colour shows. The inline wall carousel is separate and has no tint.
 - **Mobile:** the carousel is hidden. V2, V4 and V5 show the benefits panel.
 - **V1 and V4 were swapped** on 2026-11-20 (`c9a988d`). Take care when reading older feedback or commits that mention either one.
 - **V5:** the modal also puts Google first, and the marketing checkbox is hidden on both the wall and the modal.
@@ -178,11 +178,11 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261130-3`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261130-4`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Use `focusEntry()` for the OTP cursor:** don't focus a specific box. Call it after `refreshOtpControls()`, because disabled boxes can't be focused.
 - **Don't use `maxlength="10"` on phone fields:** it could cut off an autofilled `+91` number before the prefix is removed.
-- **Check text contrast after changing the login image tint, gradient or photos:** keep "SINCE" and tagline text at 4.5:1 or higher. DH on mobile is the lowest, at 4.9:1.
+- **Check text contrast after changing the login image tint, gradient or photos:** aim for at least 4.5:1 for "SINCE" and tagline text. At 40%, "SINCE" text on mobile is below this for DH (3.9:1) and PV (4.3:1). See I-09.
 - **Check for CSS overrides:** `prototype.css` loads after the styles in `index.html`, and has later overrides of its own. Check the whole file, especially the shared alignment and desktop carousel rules.
 - **Update text in both languages:** most text is in `copy`, but some is in the error functions, `render()` or the HTML. Text in HTML elements with `data-i18n*` is normally replaced when the page loads.
 - **Adding a brand:** update `copy`, `brandMeta`, the brand button, colours, both logo files, images and brand-specific CSS.
@@ -224,6 +224,7 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | I-06 | Heritage photos are preloaded for every brand, but magazine covers aren't | `index.html` `<head>` | Open |
 | I-07 | `legacy.jpg` isn't used and is identical to `floor.jpg` (about 516 KB each) | `assets/heritage/` | Open |
 | I-08 | Some older text is no longer used, including `demo_otp`, `google_demo`, `already_member`, `foot` and `splash_tag` | `copy` in JS | Open |
+| I-09 | With the 40% login image tint, "SINCE" text on mobile is below the 4.5:1 contrast guideline for DH (3.9:1) and PV (4.3:1). Making the gradient slightly darker would help without changing the tint | `.login .splash::before` in `prototype.css` | Open |
 
 ## 7. Outdated docs and comments
 
@@ -248,7 +249,7 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-11-30:** Reduced the login image tint from 60% to 40%. (Related: I-09)
 
 ### Commit history
 
@@ -279,6 +280,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-11-30 | Limit the mobile number to 10 digits and ignore extra digits | Reason not recorded | Product (user request) | |
 | 2026-11-30 | Make users enter OTP digits in order, with the cursor always in the next empty box | Make OTP entry easier to use | Product (user request) | |
 | 2026-11-30 | Keep a constant brand-colour tint over the login images, with the photos still visible and the same crossfade | Show more of the brand colour. The 60% opacity and lighter gradient were chosen during implementation to balance brand colour, photo detail and readable text | Product (user request) | |
+| 2026-11-30 | Reduce the login image tint from 60% to 40% | Looked better when compared with 60% | Product (user request) | I-09 |
 
 ## 9. Keeping this file current
 
