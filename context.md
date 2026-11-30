@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `304f5f1` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-11-30, at commit `3ec8bb6`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -249,12 +249,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-11-30:** Reduced the login image tint from 60% to 40%. (Related: I-09)
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-11-30 | Reduced the login image tint from 60% to 40% (see I-09). Testing notes are in the commit message | `3ec8bb6` |
 | 2026-11-30 | Added a constant 60% brand-colour tint over the login modal images and made the dark gradient lighter. The crossfade didn't change. Testing notes are in the commit message | `304f5f1` |
 | 2026-11-30 | Kept Get OTP and Verify enabled, with errors shown when selected. Added OTP auto-submit and one-Backspace clearing for wrong codes. Limited phone numbers to 10 digits, made OTP entry sequential and fixed the cursor after a resend. Added `context.md` and updated the README. Testing notes are in the commit message | `313c09d` |
 | 2026-11-27 | Updated the login wall, phone validation and OTP states, and added error icons | `8ea3b8e` |
