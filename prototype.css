@@ -55,7 +55,6 @@ h1.title { font-size: 39px; line-height: 1.25; }
 /* button loading: white spinner */
 .btn-loading { position: relative; color: transparent !important; pointer-events: none; }
 .btn-loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 2.5px solid #ffffff5a; border-top-color: #fff; border-radius: 50%; animation: btnspin .7s linear infinite; }
-.continue:disabled:not(.btn-loading), #wallSendOtp:disabled:not(.btn-loading) { opacity: .45; cursor: not-allowed; filter: none; }
 .request-scenario { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #46515c; }
 .request-scenario select { font: inherit; padding: 5px; border: 1px solid #d1d5db; border-radius: 5px; background: #fff; color: #27303f; }
 @keyframes btnspin { to { transform: rotate(360deg); } }

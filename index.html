@@ -295,7 +295,7 @@
     .nudge .handle { background: #d6dbe0; margin-top: -8px; margin-bottom: 14px; }
   }
 </style>
-<link rel="stylesheet" href="prototype.css?v=20261127-13" />
+<link rel="stylesheet" href="prototype.css?v=20261130-2" />
 </head>
 <body data-brand="dh" data-theme="dark">
 
@@ -469,7 +469,7 @@
           <div class="hint" id="wallPhoneHint">Enter your 10-digit mobile number.</div>
           <div class="err-msg field-error" role="alert" aria-atomic="true" id="wallPhoneErr"></div>
           <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="wall_consent">Send me updates about our products and offers.</span></label>
-          <button class="btn-primary" id="wallSendOtp" disabled>
+          <button class="btn-primary" id="wallSendOtp">
             <span data-i18n="send_otp_arrow">Get OTP</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </button>
@@ -553,7 +553,7 @@
               <div class="hint" id="phoneInputHint">Enter your 10-digit mobile number.</div>
               <div class="err-msg field-error" role="alert" aria-atomic="true" id="phoneErr"></div>
               <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="consent">Send me updates about our products and offers</span></label>
-              <button class="continue" id="sendOtp" data-i18n="send_otp" disabled>Get OTP</button>
+              <button class="continue" id="sendOtp" data-i18n="send_otp">Get OTP</button>
               <div class="hint" data-i18n="otp_hint">We'll text you a 6-digit code to verify your number.</div>
             </div>
 
@@ -563,7 +563,7 @@
               <div class="text-field" id="emailField"><input id="emailInput" autocomplete="email" type="email" placeholder="Enter email id" data-i18n-ph="ph_email" aria-describedby="emailErr" /></div>
               <div class="err-msg field-error" role="alert" aria-atomic="true" id="emailErr"></div>
               <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="consent">Send me updates about our products and offers</span></label>
-              <button class="continue" id="emailContinue" data-i18n="send_code" disabled>Get OTP</button>
+              <button class="continue" id="emailContinue" data-i18n="send_code">Get OTP</button>
               <div class="hint" data-i18n="email_hint">We'll send you a 6-digit code to verify your email.</div>
             </div>
 
@@ -586,7 +586,7 @@
               <input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" />
             </div>
             <div class="err-msg field-error" role="alert" aria-atomic="true" id="otpErr"></div>
-            <button class="continue" id="verifyOtp" data-i18n="verify" disabled>Verify &amp; Continue</button>
+            <button class="continue" id="verifyOtp" data-i18n="verify">Verify &amp; Continue</button>
             <div class="resend"><span data-i18n="resend_q">Didn’t get a code?</span> <button class="soc-btn" id="resendLink" disabled>Resend in 30s</button></div>
             <div class="err-msg field-error" role="alert" aria-atomic="true" id="otpResendErr"></div>
             <p class="otp-status" id="otpResendStatus" role="status" hidden></p>
@@ -615,6 +615,6 @@
   </picture>
   <span class="field-error-text"></span>
 </template>
-<script src="prototype.js?v=20261127-13"></script>
+<script src="prototype.js?v=20261130-2"></script>
 </body>
 </html>
