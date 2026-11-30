@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `313c09d`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and OTP entry were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-11-30, at commit `313c09d` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -99,6 +99,7 @@ Sudha and Mayura **reuse Prajavani's text** except for `brand_name`, `since` and
 | V5 | Google first, then mobile number, then email | Yes | Hidden |
 
 - **Desktop:** every version shows the image carousel instead of the benefits panel. Images change every 6 seconds.
+- **Login modal images:** four images crossfade over 24 seconds. A constant 60% tint in the brand's main colour sits above them, with a dark gradient on top to keep the white text readable. As the images fade, more of the brand colour shows. The inline wall carousel is separate and has no tint.
 - **Mobile:** the carousel is hidden. V2, V4 and V5 show the benefits panel.
 - **V1 and V4 were swapped** on 2026-11-20 (`c9a988d`). Take care when reading older feedback or commits that mention either one.
 - **V5:** the modal also puts Google first, and the marketing checkbox is hidden on both the wall and the modal.
@@ -172,14 +173,16 @@ Search for these names. Line numbers would go out of date quickly.
 | When the counter appears | `onScroll()`, `armReveal()`, `revealCounter()` |
 | Brand name in the header, language and logo | `brandMeta` in JS |
 | Brand colours | `body[data-brand=...]` in `index.html`. Dark wall/counter backgrounds use `--nudge-background` in `prototype.css` |
+| Login image tint, gradient and animation | `.splash-photos::after` (tint), `.login .splash::before` (gradient), `.sp-img` and `@keyframes spFade` in `prototype.css` |
 | Version layouts | `data-version` in CSS and `formVersion` in `render()` |
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261130-2`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261130-3`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Use `focusEntry()` for the OTP cursor:** don't focus a specific box. Call it after `refreshOtpControls()`, because disabled boxes can't be focused.
 - **Don't use `maxlength="10"` on phone fields:** it could cut off an autofilled `+91` number before the prefix is removed.
+- **Check text contrast after changing the login image tint, gradient or photos:** keep "SINCE" and tagline text at 4.5:1 or higher. DH on mobile is the lowest, at 4.9:1.
 - **Check for CSS overrides:** `prototype.css` loads after the styles in `index.html`, and has later overrides of its own. Check the whole file, especially the shared alignment and desktop carousel rules.
 - **Update text in both languages:** most text is in `copy`, but some is in the error functions, `render()` or the HTML. Text in HTML elements with `data-i18n*` is normally replaced when the page loads.
 - **Adding a brand:** update `copy`, `brandMeta`, the brand button, colours, both logo files, images and brand-specific CSS.
@@ -245,7 +248,9 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-11-30:** Added a constant 60% brand-colour tint over the login modal images. Made the dark gradient lighter so the colour shows. The image crossfade hasn't changed.
+  - Affects: the login modal for all brands and versions, on desktop and mobile. The inline wall carousel hasn't changed
+  - Checked: all four images for each brand in headless Chrome, at 1280px and 390px wide. Ignoring the brightest 1% of pixels behind each item, the lowest contrast with white was 4.9:1 for "SINCE" text, 6.8:1 for taglines (desktop only) and 4.2:1 for logos (based on the whole logo area). Image changes were checked on DH mobile by pausing the animation at four points. Not tested on a real phone
 
 ### Commit history
 
@@ -274,6 +279,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-11-30 | Keep a wrong OTP visible, and clear all six digits with one Backspace | Reason not recorded. Replaced the initial approach of clearing a wrong code straight away | Product (user request) | |
 | 2026-11-30 | Limit the mobile number to 10 digits and ignore extra digits | Reason not recorded | Product (user request) | |
 | 2026-11-30 | Make users enter OTP digits in order, with the cursor always in the next empty box | Make OTP entry easier to use | Product (user request) | |
+| 2026-11-30 | Keep a constant brand-colour tint over the login images, with the photos still visible and the same crossfade | Show more of the brand colour. The 60% opacity and lighter gradient were chosen during implementation to balance brand colour, photo detail and readable text | Product (user request) | |
 
 ## 9. Keeping this file current
 

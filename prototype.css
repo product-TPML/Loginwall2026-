@@ -95,8 +95,11 @@ body[data-brand="pv"] .login { min-height: 564px; } /* Kannada copy wraps taller
 .sp-floor { background-image: url('assets/heritage/floor.jpg'); background-position: 22% center; }
 .sp-crowd { background-image: url('assets/heritage/crowd.jpg'); background-position: center; }
 @keyframes spFade { 0% { opacity: 0; } 4.5% { opacity: 1; } 22% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
-/* readability scrim over the photos (replaces the old circular pattern) */
-.login .splash::before { z-index: 1; opacity: 1; background: linear-gradient(180deg, rgba(10,16,20,.5) 0%, rgba(10,16,20,.42) 42%, rgba(8,13,17,.9) 100%); }
+/* Constant brand tint above the photos, below the scrim, logo and text. Raise the opacity for more
+   brand colour, lower it for clearer photos; recheck white text contrast after changing it or the scrim. */
+.splash-photos::after { content: ""; position: absolute; inset: 0; background: var(--brand); opacity: .6; pointer-events: none; }
+/* readability scrim over the photos (kept light enough for the brand tint to show) */
+.login .splash::before { z-index: 1; opacity: 1; background: linear-gradient(180deg, rgba(10,16,20,.32) 0%, rgba(10,16,20,.25) 42%, rgba(8,13,17,.55) 100%); }
 .login .splash img.blogo { display: block; position: relative; z-index: 2; width: auto; height: auto; }
 /* splash #4: editorial statement + heritage */
 .splash-statement { position: relative; z-index: 2; margin-top: auto; }
