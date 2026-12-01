@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `d49c18c`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `d49c18c` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -186,7 +186,7 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-3`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-4`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
 - **Keep the two phone error rows separate:** the 10-digit error always uses the second row, so screen readers only announce the row that changed.
@@ -264,7 +264,7 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-01:** Changed the example in the email error from `abc@example.com` to `name@example.com`, in English and Kannada. (Related: I-10)
 
 ### Commit history
 
