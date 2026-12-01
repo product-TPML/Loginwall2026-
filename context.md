@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `d49c18c` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `b5c0402`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -264,12 +264,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-01:** Changed the example in the email error from `abc@example.com` to `name@example.com`, in English and Kannada. (Related: I-10)
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-01 | Changed the example in the email error to `name@example.com`, in English and Kannada (see I-10) | `b5c0402` |
 | 2026-12-01 | Added live mobile number validation, with both errors shown together when both apply. Email is now only checked on **Get OTP** or Enter, with one new message and stricter format checks, and typed spaces are ignored. Disabled **Get OTP** until its field has a character (see I-10 and I-11). Testing notes are in the commit message | `d49c18c` |
 | 2026-12-01 | Changed the main brand colours for Sudha (`#6e1318`) and Mayura (`#0f3d3b`), with matching shades, dark wall gradients and coloured logos. The login image tint is still 40%. Testing notes are in the commit message | `e61b48d` |
 | 2026-11-30 | Reduced the login image tint from 60% to 40% (see I-09). Testing notes are in the commit message | `3ec8bb6` |
