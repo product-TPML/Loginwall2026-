@@ -432,8 +432,8 @@ body[data-theme="light"] .inline-wall .wall-alt .sep { color: var(--border); }
 
 /* Sudha & Mayura — Kannada magazines under Prajavani. Mirror PV's taller Kannada copy and
    wordmark logo sizing. Colors derived from each magazine's masthead ink (Magazine repo). */
-body[data-brand="sudha"] { --nudge-background: linear-gradient(150deg, #3a0a12, #1c0609); }  /* Sudha maroon */
-body[data-brand="mayura"] { --nudge-background: linear-gradient(150deg, #04344a, #04161f); } /* Mayura blue */
+body[data-brand="sudha"] { --nudge-background: linear-gradient(150deg, #340a0c, #190607); }  /* Sudha maroon */
+body[data-brand="mayura"] { --nudge-background: linear-gradient(150deg, #06201f, #030f0e); } /* Mayura deep green */
 /* Login splash carousel = magazine issue covers (from the Magazine repo). */
 body[data-brand="sudha"] .sp-building { background-image: url('assets/covers/sudha-1.jpg'); background-position: center top; }
 body[data-brand="sudha"] .sp-founder { background-image: url('assets/covers/sudha-2.jpg'); background-position: center top; }

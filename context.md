@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `3ec8bb6`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-11-30, at commit `3ec8bb6` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -83,8 +83,8 @@ Each simulated error applies to **one attempt**, then resets. Use **123456** as 
 |---|---|---|---|---|
 | `dh` | Deccan Herald | English | `#0079A0` | Heritage photos |
 | `pv` | Prajavani | Kannada | `#942A2A` | Heritage photos |
-| `sudha` | Sudha (weekly) | Kannada | `#7b1220` | 4 covers |
-| `mayura` | Mayura (monthly) | Kannada | `#00699e` | 2 covers, each used twice |
+| `sudha` | Sudha (weekly) | Kannada | `#6e1318` | 4 covers |
+| `mayura` | Mayura (monthly) | Kannada | `#0f3d3b` | 2 covers, each used twice |
 
 Sudha and Mayura **reuse Prajavani's text** except for `brand_name`, `since` and `statement`. Changes to other PV text also affect both magazines, unless you override them. Some messages are stored separately in `fieldMessage()` and `otpMessage()`.
 
@@ -178,7 +178,7 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261130-4`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-1`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Use `focusEntry()` for the OTP cursor:** don't focus a specific box. Call it after `refreshOtpControls()`, because disabled boxes can't be focused.
 - **Don't use `maxlength="10"` on phone fields:** it could cut off an autofilled `+91` number before the prefix is removed.
@@ -249,7 +249,9 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-01:** Changed the main brand colour for Sudha (`#7b1220` → `#6e1318`) and Mayura (`#00699e` → `#0f3d3b`). Updated their pale, soft and secondary shades, dark wall gradients and coloured logos to match. The login image tint uses the main colour, so it changed too and is still 40%.
+  - Affects: the login modal, article wall, counter bar and article page for Sudha and Mayura, on desktop and mobile. DH and PV haven't changed
+  - Checked: article page, login modal and V1 article wall in headless Chrome, at 1280px and 390px wide. White text on the new main colours is at least 11.8:1. Over the login images, the lowest contrast for "SINCE" text and taglines is 5.4:1 for Sudha and 6.4:1 for Mayura, ignoring the brightest 1% of pixels. On the dark wall, the main colour has low contrast with the background (about 1.4:1 to 1.7:1), so button edges and the wall border are subtle. The counter bar, light theme (including its coloured logos), V2–V5 and real phones weren't checked
 
 ### Commit history
 
@@ -282,6 +284,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-11-30 | Make users enter OTP digits in order, with the cursor always in the next empty box | Make OTP entry easier to use | Product (user request) | |
 | 2026-11-30 | Keep a constant brand-colour tint over the login images, with the photos still visible and the same crossfade | Show more of the brand colour. The 60% opacity and lighter gradient were chosen during implementation to balance brand colour, photo detail and readable text | Product (user request) | |
 | 2026-11-30 | Reduce the login image tint from 60% to 40% | Looked better when compared with 60% | Product (user request) | I-09 |
+| 2026-12-01 | Change the main colour to `#6e1318` for Sudha and `#0f3d3b` for Mayura, everywhere it's used | Reason not recorded. The main colours were supplied; the matching shades were chosen during implementation | Product (user request) | |
 
 ## 9. Keeping this file current
 
