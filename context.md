@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-11-30, at commit `3ec8bb6` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry and login image tint were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `e61b48d`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -249,14 +249,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-01:** Changed the main brand colour for Sudha (`#7b1220` → `#6e1318`) and Mayura (`#00699e` → `#0f3d3b`). Updated their pale, soft and secondary shades, dark wall gradients and coloured logos to match. The login image tint uses the main colour, so it changed too and is still 40%.
-  - Affects: the login modal, article wall, counter bar and article page for Sudha and Mayura, on desktop and mobile. DH and PV haven't changed
-  - Checked: article page, login modal and V1 article wall in headless Chrome, at 1280px and 390px wide. White text on the new main colours is at least 11.8:1. Over the login images, the lowest contrast for "SINCE" text and taglines is 5.4:1 for Sudha and 6.4:1 for Mayura, ignoring the brightest 1% of pixels. On the dark wall, the main colour has low contrast with the background (about 1.4:1 to 1.7:1), so button edges and the wall border are subtle. The counter bar, light theme (including its coloured logos), V2–V5 and real phones weren't checked
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-01 | Changed the main brand colours for Sudha (`#6e1318`) and Mayura (`#0f3d3b`), with matching shades, dark wall gradients and coloured logos. The login image tint is still 40%. Testing notes are in the commit message | `e61b48d` |
 | 2026-11-30 | Reduced the login image tint from 60% to 40% (see I-09). Testing notes are in the commit message | `3ec8bb6` |
 | 2026-11-30 | Added a constant 60% brand-colour tint over the login modal images and made the dark gradient lighter. The crossfade didn't change. Testing notes are in the commit message | `304f5f1` |
 | 2026-11-30 | Kept Get OTP and Verify enabled, with errors shown when selected. Added OTP auto-submit and one-Backspace clearing for wrong codes. Limited phone numbers to 10 digits, made OTP entry sequential and fixed the cursor after a resend. Added `context.md` and updated the README. Testing notes are in the commit message | `313c09d` |
