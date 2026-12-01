@@ -52,6 +52,8 @@ h1.title { font-size: 39px; line-height: 1.25; }
 .counter-lock { flex: 0 0 auto; width: 36px; height: 36px; }
 .counter-lock .lk-badge, .counter-lock .lk-dot { fill: var(--brand); }
 @keyframes counterUp { from { opacity: 0; transform: translateY(140%); } to { opacity: 1; transform: translateY(0); } }
+/* Get OTP is disabled until its field has a character; loading keeps its normal look. */
+#sendOtp:disabled:not(.btn-loading), #emailContinue:disabled:not(.btn-loading), #wallSendOtp:disabled:not(.btn-loading) { opacity: .45; cursor: not-allowed; filter: none; }
 /* button loading: white spinner */
 .btn-loading { position: relative; color: transparent !important; pointer-events: none; }
 .btn-loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 2.5px solid #ffffff5a; border-top-color: #fff; border-radius: 50%; animation: btnspin .7s linear infinite; }
@@ -244,6 +246,10 @@ body[data-brand="pv"] .inline-wall[data-version="v2"] .illo-back img { width: 96
 .field-error-icon { display: block; flex: 0 0 15px; width: 15px; height: 15px; align-self: flex-start; margin-top: 1px; }
 .field-error-icon img { display: block; }
 .field-error-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Phone fields can show two errors, one below the other. */
+.phone-errors { flex-direction: column; align-items: stretch; gap: 6px; }
+.field-error-row { display: flex; gap: 7px; }
+.field-error-row[hidden] { display: none; }
 .otp-boxes input[aria-invalid="true"] { border-color: #d33; }
 .otp-boxes input:disabled { background: #f6f7f8; color: #6b7280; }
 #resendLink:disabled { cursor: not-allowed; }

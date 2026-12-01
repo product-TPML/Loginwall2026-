@@ -295,7 +295,7 @@
     .nudge .handle { background: #d6dbe0; margin-top: -8px; margin-bottom: 14px; }
   }
 </style>
-<link rel="stylesheet" href="prototype.css?v=20261201-1" />
+<link rel="stylesheet" href="prototype.css?v=20261201-3" />
 </head>
 <body data-brand="dh" data-theme="dark">
 
@@ -467,9 +467,9 @@
             <input id="wallPhone" autocomplete="tel-national" type="tel" inputmode="numeric" placeholder="Enter mobile number" data-i18n-ph="ph_mobile" aria-describedby="wallPhoneHint wallPhoneErr" />
           </div>
           <div class="hint" id="wallPhoneHint">Enter your 10-digit mobile number.</div>
-          <div class="err-msg field-error" role="alert" aria-atomic="true" id="wallPhoneErr"></div>
+          <div class="err-msg field-error phone-errors" id="wallPhoneErr"></div>
           <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="wall_consent">Send me updates about our products and offers.</span></label>
-          <button class="btn-primary" id="wallSendOtp">
+          <button class="btn-primary" id="wallSendOtp" disabled>
             <span data-i18n="send_otp_arrow">Get OTP</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </button>
@@ -551,19 +551,19 @@
                 <input id="phoneInput" autocomplete="tel-national" aria-describedby="phoneInputHint phoneErr" type="tel" inputmode="numeric" placeholder="Enter mobile number" data-i18n-ph="ph_mobile" />
               </div>
               <div class="hint" id="phoneInputHint">Enter your 10-digit mobile number.</div>
-              <div class="err-msg field-error" role="alert" aria-atomic="true" id="phoneErr"></div>
+              <div class="err-msg field-error phone-errors" id="phoneErr"></div>
               <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="consent">Send me updates about our products and offers</span></label>
-              <button class="continue" id="sendOtp" data-i18n="send_otp">Get OTP</button>
+              <button class="continue" id="sendOtp" data-i18n="send_otp" disabled>Get OTP</button>
               <div class="hint" data-i18n="otp_hint">We'll text you a 6-digit code to verify your number.</div>
             </div>
 
             <!-- Email input (subtle/secondary) -->
             <div id="emailPane" class="grid-hidden">
               <label class="field-label" for="emailInput" data-i18n="email_address">Email address</label>
-              <div class="text-field" id="emailField"><input id="emailInput" autocomplete="email" type="email" placeholder="Enter email id" data-i18n-ph="ph_email" aria-describedby="emailErr" /></div>
+              <div class="text-field" id="emailField"><input id="emailInput" autocomplete="email" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Enter email id" data-i18n-ph="ph_email" aria-describedby="emailErr" /></div>
               <div class="err-msg field-error" role="alert" aria-atomic="true" id="emailErr"></div>
               <label class="consent"><input type="checkbox" class="js-consent" checked /> <span data-i18n="consent">Send me updates about our products and offers</span></label>
-              <button class="continue" id="emailContinue" data-i18n="send_code">Get OTP</button>
+              <button class="continue" id="emailContinue" data-i18n="send_code" disabled>Get OTP</button>
               <div class="hint" data-i18n="email_hint">We'll send you a 6-digit code to verify your email.</div>
             </div>
 
@@ -615,6 +615,6 @@
   </picture>
   <span class="field-error-text"></span>
 </template>
-<script src="prototype.js?v=20261201-1"></script>
+<script src="prototype.js?v=20261201-3"></script>
 </body>
 </html>

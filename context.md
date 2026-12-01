@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `e61b48d`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `e61b48d` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -113,11 +113,18 @@ These are the **prototype's rules**, not confirmed production requirements.
 | Area | Current behaviour |
 |---|---|
 | Free articles | 3 (`FREE_LIMIT`) |
-| Mobile number | Indian numbers only: 10 digits, starting with 6–9. Spaces, `+91` and `0091` are removed, as is `91` from a pasted or autofilled 12-digit number |
+| Mobile number | Indian numbers only: 10 digits, starting with 6–9. Spaces, `+91` and `0091` are removed, as is `91` from a pasted or autofilled 12-digit number, or `0` from an 11-digit one. This means a pasted landline number with its area code could pass as a mobile number |
+| Starting digit error | Appears as soon as the current first digit isn't 6–9, and clears when it's fixed or the field is emptied |
+| 10-digit error | First appears 3 seconds after the 6th digit if there are still fewer than 10. Typing doesn't restart the wait. Dropping below 6 digits cancels it. Reaching 10 digits, leaving the field or selecting **Get OTP** with a number entered counts as the first check. After that, the error shows in real time from 1 to 9 digits. Emptying the field or replacing the whole number starts over |
+| Showing phone errors | If both errors above apply, the starting digit error appears first. Required, country code and request errors appear alone. When the request limit ends, any validation errors that still apply come back. Connection, timeout and service errors clear on edit. Ignored input, such as a letter, doesn't change errors or timers |
+| Phone errors when the popup opens or closes | Closing the popup or switching to email keeps the number, but clears its errors and timer. They're checked again when the user edits the number, leaves the field or selects **Get OTP**. The wall keeps its own errors. **Restart** resets both |
 | Mobile number limit | Keeps up to 10 digits, after removing a prefix listed above. Extra typed digits are ignored wherever the cursor is, with no error. If a pasted number is too long, only the first 10 digits are kept. Pasting a full number replaces whatever is in the field. Typing `91` without `+` counts as two of the 10 digits. A leading `0` also counts |
-| Another country code | Shows an error straight away. The field keeps up to 10 digits and any leading `+`, so a shortened number can't pass as an Indian one |
-| **Get OTP** buttons (modal mobile, modal email and wall) | Always enabled, except while their own request is loading. Selecting one with an empty or invalid entry shows an error. Mobile numbers and emails are also checked when the user leaves a filled-in field |
-| Request limit (simulated) | Blocks mobile and email requests on both the wall and modal for 30s. The buttons stay enabled, but selecting one shows the limit message and doesn't send a request |
+| Another country code | Shows an error as soon as it can't be `+91` or `0091`, except that a typed `0` shows the starting digit error and `00` shows the country error. While typing, `+` and `+9` show no error; leaving the field or selecting **Get OTP** does show one. The field keeps up to 10 digits and any leading `+`, so a shortened number can't pass as an Indian one |
+| **Get OTP** buttons (modal mobile, modal email and wall) | Disabled and faded until their field has at least one character, and disabled without fading while their own request is loading. Ignored input doesn't count. Once `+91` is typed and removed, the mobile field is empty, so the button is disabled until the next digit. Selecting an enabled button with an invalid entry shows an error. The "Enter your mobile number" and "Enter your email address" errors remain in the code as a fallback, but normally can't appear |
+| Email checks | Only run when the user selects **Get OTP** or presses Enter. Every format problem shows the same error. Editing clears it, but ignored input doesn't. It doesn't come back when the request limit ends. Closing the popup or switching to mobile keeps the email and clears the error. **Restart** clears both |
+| Email format | One `@`, no spaces and up to 254 characters, with up to 64 before the `@`. After it, there must be at least two parts separated by dots, each up to 63 characters. The last part needs at least two characters and can't be only numbers. Dots and hyphens must be in valid positions. Only unaccented English letters, numbers and permitted symbols are accepted. Typos such as `gmial.com` aren't caught |
+| Spaces in email | Typed spaces are ignored. Spaces, tabs and line breaks at the start or end of pasted or autofilled text are removed. Spaces in the middle of pasted or autofilled text stay, and show the email error on **Get OTP** |
+| Request limit (simulated) | Blocks mobile and email requests on both the wall and modal for 30s. Buttons for filled-in fields stay enabled, but selecting one shows the limit message and doesn't send a request |
 | Being offline | If the browser reports that it's offline, OTP requests, verification and resends fail. Google login still works |
 | OTP entry | 6 digits, with paste and auto-advance. Filling the last empty box or pasting a full code **submits it automatically**. Users can also select **Verify** or press Enter |
 | OTP cursor | Digits are entered in order, and users can't choose a box. Clicking, tapping or otherwise focusing any box moves the cursor to the next empty one, or the sixth when all are full. Users can click outside, and **Tab** leaves the boxes. The cursor returns to the right box after a resend request or failed verification |
@@ -159,7 +166,8 @@ Search for these names. Line numbers would go out of date quickly.
 | Magazine-specific text | `copy.sudha` / `copy.mayura` in JS |
 | Phone, email and OTP request errors | `fieldMessage()` |
 | OTP verification and resend errors | `otpMessage()` |
-| Validation | `parsePhone()` (removes prefixes), `normalizePhone()` (10-digit limit), `phoneError()`, `validEmail()`. Extra typed digits and pasting are handled in the `entryFields` listeners |
+| Validation | `parsePhone()` (removes prefixes), `normalizePhone()` (10-digit limit), `checkPhone()` (live phone checks and timer, with `LENGTH_CHECK_FROM` and `LENGTH_CHECK_DELAY`), `resetField()`, `validEmail()`, `cleanEmail()` (spaces). Extra typed digits and pasting are handled in the `entryFields` listeners |
+| Showing one or two field errors | `showErrors()`, `fieldError()`, `field.error` (shows alone), `field.checks` (can show together), `.phone-errors` and `.field-error-row` in CSS |
 | Simulated OTP requests | `requestOtp()` |
 | OTP sessions, verification and resends | `otp()`, `verify()`, `$('resendLink').onclick` |
 | OTP auto-submit and clearing a wrong code | `codeComplete()`, `codeWasComplete`, `codeRejected`, `clearCode()`, `deleteDigit()` and the OTP `oninput`, `onkeydown`, `onbeforeinput` and `onpaste` handlers |
@@ -178,9 +186,14 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-1`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-3`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
+- **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
+- **Keep the two phone error rows separate:** the 10-digit error always uses the second row, so screen readers only announce the row that changed.
+- **Call `resetField()` after changing a phone field's value in code:** it updates the saved value and timer. Not needed if you trigger an `input` event instead.
 - **Use `focusEntry()` for the OTP cursor:** don't focus a specific box. Call it after `refreshOtpControls()`, because disabled boxes can't be focused.
+- **Keep the email field as `type="text"` with `inputmode="email"`:** `type="email"` hides outer spaces from the code and doesn't give it the cursor position, which `cleanEmail()` needs.
+- **Call `refreshEntryButtons()` after changing a field's value in code:** it enables or disables **Get OTP**. The `pageshow` handler covers values the browser restores after a refresh.
 - **Don't use `maxlength="10"` on phone fields:** it could cut off an autofilled `+91` number before the prefix is removed.
 - **Check text contrast after changing the login image tint, gradient or photos:** aim for at least 4.5:1 for "SINCE" and tagline text. At 40%, "SINCE" text on mobile is below this for DH (3.9:1) and PV (4.3:1). See I-09.
 - **Check for CSS overrides:** `prototype.css` loads after the styles in `index.html`, and has later overrides of its own. Check the whole file, especially the shared alignment and desktop carousel rules.
@@ -223,8 +236,10 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | I-05 | Mayura repeats two covers across four image slots | Mayura rules in `prototype.css` | Open |
 | I-06 | Heritage photos are preloaded for every brand, but magazine covers aren't | `index.html` `<head>` | Open |
 | I-07 | `legacy.jpg` isn't used and is identical to `floor.jpg` (about 516 KB each) | `assets/heritage/` | Open |
-| I-08 | Some older text is no longer used, including `demo_otp`, `google_demo`, `already_member`, `foot` and `splash_tag` | `copy` in JS | Open |
+| I-08 | Some older text is no longer used, including `err_phone` (the old 10-digit error), `demo_otp`, `google_demo`, `already_member`, `foot` and `splash_tag` | `copy` in JS | Open |
 | I-09 | With the 40% login image tint, "SINCE" text on mobile is below the 4.5:1 contrast guideline for DH (3.9:1) and PV (4.3:1). Making the gradient slightly darker would help without changing the tint | `.login .splash::before` in `prototype.css` | Open |
+| I-10 | The Kannada starting digit, 10-digit and email errors are drafts and need an editor's review | `phoneInvalid`, `phoneLength` and `emailInvalid` in `fieldMessage()` | Open |
+| I-11 | On the dark wall, the disabled **Get OTP** button is hard to see, especially for Sudha and Mayura | `#wallSendOtp:disabled` in `prototype.css` | Open |
 
 ## 7. Outdated docs and comments
 
@@ -249,7 +264,14 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-01:** Added live mobile number validation with new error text. The starting digit is checked straight away. The first 10-digit check waits 3 seconds from the 6th digit, then updates in real time. Both errors can show together. (Related: I-10)
+  - Also: `+` and `+9` no longer show the country error while typing. `0` is removed from pasted or autofilled 11-digit numbers. Phone errors wait for a click or tap to finish. They come back after a request limit if they still apply. Opening or closing the popup no longer clears the wall's errors
+  - Affects: the login modal and article wall for all brands, on desktop and mobile
+  - Checked: 354 new checks in headless Chrome, at 1280px and 390px wide. The main rules were checked in both fields for all four brands. Detailed edge cases were checked in both fields on DH desktop, and simulated taps on DH mobile. The earlier button, phone and OTP checks (91 and 186) also pass, after updating how they read errors. Not tested on a real phone, with an on-screen keyboard or with a screen reader. The light theme and V2–V5 weren't checked
+
+- **2026-12-01:** Email is now only checked on **Get OTP** or Enter, with one new error message and stricter format checks. Typed spaces are ignored. **Get OTP** is disabled until its field has at least one character. (Related: I-10, I-11)
+  - Affects: the email and mobile forms in the login modal, and the mobile form on the article wall, for all brands, on desktop and mobile
+  - Checked: 381 new checks in headless Chrome. Buttons, the email error and successful OTP requests were checked for all four brands at 1280px and 390px wide. Detailed email formats, real copy and paste, simulated phone keyboard input and request errors were checked on DH desktop. The earlier suites (91, 186 and 354) also pass, after updating their empty-field checks. Not tested on a real phone, with a real on-screen keyboard or with a screen reader. The light theme and V2–V5 weren't checked
 
 ### Commit history
 
@@ -284,6 +306,12 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-11-30 | Keep a constant brand-colour tint over the login images, with the photos still visible and the same crossfade | Show more of the brand colour. The 60% opacity and lighter gradient were chosen during implementation to balance brand colour, photo detail and readable text | Product (user request) | |
 | 2026-11-30 | Reduce the login image tint from 60% to 40% | Looked better when compared with 60% | Product (user request) | I-09 |
 | 2026-12-01 | Change the main colour to `#6e1318` for Sudha and `#0f3d3b` for Mayura, everywhere it's used | Reason not recorded. The main colours were supplied; the matching shades were chosen during implementation | Product (user request) | |
+| 2026-12-01 | Check the starting digit straight away. Check for 10 digits 3 seconds after the 6th digit, then in real time. Show both errors together when both apply | Give users time to finish their number before the first 10-digit check | Product (user request) | |
+| 2026-12-01 | Reaching 10 digits counts as the first check. Keep the 10-digit error down to 1 digit, and start over when the field is emptied. Leaving the field or selecting **Get OTP** skips the wait | Edge cases proposed and agreed before the change. Replacing the whole number also starts over; this was added during implementation for the same reason | Product (user approval), except replacing the whole number | |
+| 2026-12-01 | Use the draft Kannada error text for now | Editors will check it later | Product (user approval) | I-10 |
+| 2026-12-01 | Only check email on **Get OTP**, with one error message for every format problem. Ignore typed spaces | Reason for the timing not recorded. A single message was chosen over specific ones because the format example covers the basics | Product (user request) | |
+| 2026-12-01 | Keep spaces in the middle of pasted emails and show an error on **Get OTP**. Reject one-character and number-only endings, and parts that are too long | Joining separate words could create a valid-looking email. Proposed and agreed before the change | Product (user approval) | |
+| 2026-12-01 | Disable **Get OTP** until its field has at least one character. This replaces the 2026-11-30 decision to keep **Get OTP** enabled; **Verify & Continue** hasn't changed | Reason not recorded | Product (user request) | I-11 |
 
 ## 9. Keeping this file current
 
