@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `e61b48d` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `d49c18c`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -264,19 +264,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-01:** Added live mobile number validation with new error text. The starting digit is checked straight away. The first 10-digit check waits 3 seconds from the 6th digit, then updates in real time. Both errors can show together. (Related: I-10)
-  - Also: `+` and `+9` no longer show the country error while typing. `0` is removed from pasted or autofilled 11-digit numbers. Phone errors wait for a click or tap to finish. They come back after a request limit if they still apply. Opening or closing the popup no longer clears the wall's errors
-  - Affects: the login modal and article wall for all brands, on desktop and mobile
-  - Checked: 354 new checks in headless Chrome, at 1280px and 390px wide. The main rules were checked in both fields for all four brands. Detailed edge cases were checked in both fields on DH desktop, and simulated taps on DH mobile. The earlier button, phone and OTP checks (91 and 186) also pass, after updating how they read errors. Not tested on a real phone, with an on-screen keyboard or with a screen reader. The light theme and V2–V5 weren't checked
-
-- **2026-12-01:** Email is now only checked on **Get OTP** or Enter, with one new error message and stricter format checks. Typed spaces are ignored. **Get OTP** is disabled until its field has at least one character. (Related: I-10, I-11)
-  - Affects: the email and mobile forms in the login modal, and the mobile form on the article wall, for all brands, on desktop and mobile
-  - Checked: 381 new checks in headless Chrome. Buttons, the email error and successful OTP requests were checked for all four brands at 1280px and 390px wide. Detailed email formats, real copy and paste, simulated phone keyboard input and request errors were checked on DH desktop. The earlier suites (91, 186 and 354) also pass, after updating their empty-field checks. Not tested on a real phone, with a real on-screen keyboard or with a screen reader. The light theme and V2–V5 weren't checked
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-01 | Added live mobile number validation, with both errors shown together when both apply. Email is now only checked on **Get OTP** or Enter, with one new message and stricter format checks, and typed spaces are ignored. Disabled **Get OTP** until its field has a character (see I-10 and I-11). Testing notes are in the commit message | `d49c18c` |
 | 2026-12-01 | Changed the main brand colours for Sudha (`#6e1318`) and Mayura (`#0f3d3b`), with matching shades, dark wall gradients and coloured logos. The login image tint is still 40%. Testing notes are in the commit message | `e61b48d` |
 | 2026-11-30 | Reduced the login image tint from 60% to 40% (see I-09). Testing notes are in the commit message | `3ec8bb6` |
 | 2026-11-30 | Added a constant 60% brand-colour tint over the login modal images and made the dark gradient lighter. The crossfade didn't change. Testing notes are in the commit message | `304f5f1` |
