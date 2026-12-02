@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-02, at commit `0fa0138` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-02, at commit `92c7d4e`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -264,14 +264,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-02:** English text changes. The wall and mobile login heading is now "Log in / Sign up to access unlimited free content". The mobile hint now says "We'll send you" instead of "We'll text you", to match email. The OTP intro now ends "back to trusted journalism." Kannada text is unchanged.
-  - Affects: the article wall and the login popup for DH (English), on desktop and mobile. Prajavani, Sudha and Mayura use Kannada text, which hasn't changed
-  - Checked: the new text and heading wrapping for all four brands at 1280px, 390px and 360px wide in headless Chrome, plus all four earlier suites (107, 186, 354 and 381 checks). The new heading takes two lines in the popup and on the desktop wall, and three on the wall at 360px. Not tested on a real phone
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-02 | Changed DH's English heading to "Log in / Sign up to access unlimited free content", the mobile hint to "We'll send you…" and the OTP intro to "…back to trusted journalism." Kannada text is unchanged. Testing notes are in the commit message | `92c7d4e` |
 | 2026-12-02 | Disabled **Verify & Continue** until at least one OTP digit is entered. Testing notes are in the commit message | `0fa0138` |
 | 2026-12-01 | Changed the example in the email error to `name@example.com`, in English and Kannada (see I-10) | `b5c0402` |
 | 2026-12-01 | Added live mobile number validation, with both errors shown together when both apply. Email is now only checked on **Get OTP** or Enter, with one new message and stricter format checks, and typed spaces are ignored. Disabled **Get OTP** until its field has a character (see I-10 and I-11). Testing notes are in the commit message | `d49c18c` |
