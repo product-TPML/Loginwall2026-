@@ -737,8 +737,8 @@
     if (c && now >= c.verifyBlockedUntil && otpErrorKey === 'verifyLimit') { otpErrorKey = null; c.attempts = 0; }
     if (c && now >= c.resendBlockedUntil && resendErrorKey === 'resendLimit') resendErrorKey = null;
     if (c && now >= c.expiresAt && !busy && !['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = 'expired';
-    // Always clickable: verify() explains what is wrong. Only its own in-flight request locks it.
-    $('verifyOtp').disabled = pendingActions.has($('verifyOtp'));
+    // Enabled from the first digit, even if the code is incomplete: verify() explains what is wrong.
+    $('verifyOtp').disabled = pendingActions.has($('verifyOtp')) || inputs.every(i => !i.value);
     codeWasComplete = codeComplete();
     if (inputs.every(i => !i.value)) codeRejected = false;
     inputs.forEach(input => {

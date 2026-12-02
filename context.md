@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `b5c0402`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-01, at commit `b5c0402` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -128,7 +128,7 @@ These are the **prototype's rules**, not confirmed production requirements.
 | Being offline | If the browser reports that it's offline, OTP requests, verification and resends fail. Google login still works |
 | OTP entry | 6 digits, with paste and auto-advance. Filling the last empty box or pasting a full code **submits it automatically**. Users can also select **Verify** or press Enter |
 | OTP cursor | Digits are entered in order, and users can't choose a box. Clicking, tapping or otherwise focusing any box moves the cursor to the next empty one, or the sixth when all are full. Users can click outside, and **Tab** leaves the boxes. The cursor returns to the right box after a resend request or failed verification |
-| **Verify & Continue** button | Always enabled, except while verification is loading. It shows an error if there are fewer than 6 digits, the code has expired or verification is locked. During the short resend request, selecting it does nothing |
+| **Verify & Continue** button | Disabled and faded while all six boxes are empty, and disabled without fading while verification is loading. Clicking it while disabled moves the cursor out of the boxes, like clicking outside them. Enter does nothing while the boxes are empty. Once enabled, it shows an error if there are fewer than 6 digits, the code has expired or verification is locked. During the short resend request, selecting it does nothing |
 | Wrong code | Stays visible. One Backspace in any box clears all six and returns to the first box. During normal entry, Backspace deletes one digit at a time |
 | Network, timeout or service error | Keeps the code and doesn't retry automatically. Select **Verify** to try again |
 | OTP expiry | 5 minutes |
@@ -186,7 +186,7 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261201-4`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261202-1`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
 - **Keep the two phone error rows separate:** the 10-digit error always uses the second row, so screen readers only announce the row that changed.
@@ -264,7 +264,9 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-02:** **Verify & Continue** is now disabled until at least one OTP digit is entered.
+  - Affects: the OTP step for mobile and email, for all brands, on desktop and mobile
+  - Checked: all four headless Chrome suites pass (107, 186, 354 and 381 checks). The OTP suite now checks the disabled and faded state, clicking the disabled button, Enter with empty boxes, the first digit enabling it and one Backspace disabling it again. The email suite's expected text was updated for the `name@example.com` change. Not tested on a real phone
 
 ### Commit history
 
@@ -307,6 +309,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-12-01 | Only check email on **Get OTP**, with one error message for every format problem. Ignore typed spaces | Reason for the timing not recorded. A single message was chosen over specific ones because the format example covers the basics | Product (user request) | |
 | 2026-12-01 | Keep spaces in the middle of pasted emails and show an error on **Get OTP**. Reject one-character and number-only endings, and parts that are too long | Joining separate words could create a valid-looking email. Proposed and agreed before the change | Product (user approval) | |
 | 2026-12-01 | Disable **Get OTP** until its field has at least one character. This replaces the 2026-11-30 decision to keep **Get OTP** enabled; **Verify & Continue** hasn't changed | Reason not recorded | Product (user request) | I-11 |
+| 2026-12-02 | Disable **Verify & Continue** until at least one OTP digit is entered. This replaces the rest of the 2026-11-30 decision to keep it enabled | Reason not recorded | Product (user request) | |
 
 ## 9. Keeping this file current
 
