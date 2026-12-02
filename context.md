@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-02, at commit `92c7d4e` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-02, at commit `950a4cb`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -264,14 +264,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-02:** Changed DH's wall and mobile login heading again, to "Login / Sign up. Your next story awaits.". Kannada text is unchanged.
-  - Affects: the article wall and the login popup for DH (English), on desktop and mobile
-  - Checked: the text and heading wrapping for all four brands at 1280px, 390px and 360px wide in headless Chrome, with no script errors. The heading takes one line on the desktop wall and two in the popup and on the mobile wall. The four earlier suites weren't rerun, because only the heading text changed. Not tested on a real phone
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-02 | Changed DH's English heading again, to "Login / Sign up. Your next story awaits." Kannada text is unchanged. Testing notes are in the commit message | `950a4cb` |
 | 2026-12-02 | Changed DH's English heading to "Log in / Sign up to access unlimited free content", the mobile hint to "We'll send you…" and the OTP intro to "…back to trusted journalism." Kannada text is unchanged. Testing notes are in the commit message | `92c7d4e` |
 | 2026-12-02 | Disabled **Verify & Continue** until at least one OTP digit is entered. Testing notes are in the commit message | `0fa0138` |
 | 2026-12-01 | Changed the example in the email error to `name@example.com`, in English and Kannada (see I-10) | `b5c0402` |
