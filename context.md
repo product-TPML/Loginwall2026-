@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-01, at commit `b5c0402` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-02, at commit `0fa0138`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -264,14 +264,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-02:** **Verify & Continue** is now disabled until at least one OTP digit is entered.
-  - Affects: the OTP step for mobile and email, for all brands, on desktop and mobile
-  - Checked: all four headless Chrome suites pass (107, 186, 354 and 381 checks). The OTP suite now checks the disabled and faded state, clicking the disabled button, Enter with empty boxes, the first digit enabling it and one Backspace disabling it again. The email suite's expected text was updated for the `name@example.com` change. Not tested on a real phone
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-02 | Disabled **Verify & Continue** until at least one OTP digit is entered. Testing notes are in the commit message | `0fa0138` |
 | 2026-12-01 | Changed the example in the email error to `name@example.com`, in English and Kannada (see I-10) | `b5c0402` |
 | 2026-12-01 | Added live mobile number validation, with both errors shown together when both apply. Email is now only checked on **Get OTP** or Enter, with one new message and stricter format checks, and typed spaces are ignored. Disabled **Get OTP** until its field has a character (see I-10 and I-11). Testing notes are in the commit message | `d49c18c` |
 | 2026-12-01 | Changed the main brand colours for Sudha (`#6e1318`) and Mayura (`#0f3d3b`), with matching shades, dark wall gradients and coloured logos. The login image tint is still 40%. Testing notes are in the commit message | `e61b48d` |
