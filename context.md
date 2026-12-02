@@ -2,7 +2,7 @@
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-02, at commit `0fa0138`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-02, at commit `0fa0138` plus the uncommitted changes in section 8. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -186,7 +186,7 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261202-1`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261202-2`. Without this, people may see an old cached file.
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
 - **Keep the two phone error rows separate:** the 10-digit error always uses the second row, so screen readers only announce the row that changed.
@@ -222,7 +222,7 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | Q-03 | Where should Terms and Privacy Policy links appear? | People who use mobile OTP or Google from the inline wall never see them | Open |
 | Q-04 | Should V5 ask for marketing consent? | Its checkbox is hidden, but still ticked in the page code | Open |
 | Q-05 | What is the approved marketing consent text? | DH's wall and modal mention product and offer updates. The Kannada wall instead mentions products and ways to support and enjoy the journalism, while its modal mentions products and offers | Open |
-| Q-06 | Should the DH and Kannada wall headings match? | DH says "Log in for unlimited free access". The Kannada heading means roughly "There's more to the story" | Open |
+| Q-06 | Should the DH and Kannada wall headings match? | DH says "Log in / Sign up to access unlimited free content". The Kannada heading means roughly "There's more to the story" | Open |
 | Q-07 | Which login, OTP and article limits should production use? | The limits in section 4 are only for the prototype | Open |
 
 ### Issues to review
@@ -264,7 +264,9 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-02:** English text changes. The wall and mobile login heading is now "Log in / Sign up to access unlimited free content". The mobile hint now says "We'll send you" instead of "We'll text you", to match email. The OTP intro now ends "back to trusted journalism." Kannada text is unchanged.
+  - Affects: the article wall and the login popup for DH (English), on desktop and mobile. Prajavani, Sudha and Mayura use Kannada text, which hasn't changed
+  - Checked: the new text and heading wrapping for all four brands at 1280px, 390px and 360px wide in headless Chrome, plus all four earlier suites (107, 186, 354 and 381 checks). The new heading takes two lines in the popup and on the desktop wall, and three on the wall at 360px. Not tested on a real phone
 
 ### Commit history
 
