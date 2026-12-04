@@ -52,10 +52,11 @@ h1.title { font-size: 39px; line-height: 1.25; }
 .counter-lock { flex: 0 0 auto; width: 36px; height: 36px; }
 .counter-lock .lk-badge, .counter-lock .lk-dot { fill: var(--brand); }
 @keyframes counterUp { from { opacity: 0; transform: translateY(140%); } to { opacity: 1; transform: translateY(0); } }
+/* Get OTP and Verify are disabled until their field has a character; loading keeps its normal look. */
+#sendOtp:disabled:not(.btn-loading), #emailContinue:disabled:not(.btn-loading), #wallSendOtp:disabled:not(.btn-loading), #verifyOtp:disabled:not(.btn-loading) { opacity: .45; cursor: not-allowed; filter: none; }
 /* button loading: white spinner */
 .btn-loading { position: relative; color: transparent !important; pointer-events: none; }
 .btn-loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 2.5px solid #ffffff5a; border-top-color: #fff; border-radius: 50%; animation: btnspin .7s linear infinite; }
-.continue:disabled:not(.btn-loading), #wallSendOtp:disabled:not(.btn-loading) { opacity: .45; cursor: not-allowed; filter: none; }
 .request-scenario { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #46515c; }
 .request-scenario select { font: inherit; padding: 5px; border: 1px solid #d1d5db; border-radius: 5px; background: #fff; color: #27303f; }
 @keyframes btnspin { to { transform: rotate(360deg); } }
@@ -96,8 +97,11 @@ body[data-brand="pv"] .login { min-height: 564px; } /* Kannada copy wraps taller
 .sp-floor { background-image: url('assets/heritage/floor.jpg'); background-position: 22% center; }
 .sp-crowd { background-image: url('assets/heritage/crowd.jpg'); background-position: center; }
 @keyframes spFade { 0% { opacity: 0; } 4.5% { opacity: 1; } 22% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
-/* readability scrim over the photos (replaces the old circular pattern) */
-.login .splash::before { z-index: 1; opacity: 1; background: linear-gradient(180deg, rgba(10,16,20,.5) 0%, rgba(10,16,20,.42) 42%, rgba(8,13,17,.9) 100%); }
+/* Constant brand tint above the photos, below the scrim, logo and text. Raise the opacity for more
+   brand colour, lower it for clearer photos; recheck white text contrast after changing it or the scrim. */
+.splash-photos::after { content: ""; position: absolute; inset: 0; background: var(--brand); opacity: .4; pointer-events: none; }
+/* readability scrim over the photos (kept light enough for the brand tint to show) */
+.login .splash::before { z-index: 1; opacity: 1; background: linear-gradient(180deg, rgba(10,16,20,.32) 0%, rgba(10,16,20,.25) 42%, rgba(8,13,17,.55) 100%); }
 .login .splash img.blogo { display: block; position: relative; z-index: 2; width: auto; height: auto; }
 /* splash #4: editorial statement + heritage */
 .splash-statement { position: relative; z-index: 2; margin-top: auto; }
@@ -242,6 +246,10 @@ body[data-brand="pv"] .inline-wall[data-version="v2"] .illo-back img { width: 96
 .field-error-icon { display: block; flex: 0 0 15px; width: 15px; height: 15px; align-self: flex-start; margin-top: 1px; }
 .field-error-icon img { display: block; }
 .field-error-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Phone fields can show two errors, one below the other. */
+.phone-errors { flex-direction: column; align-items: stretch; gap: 6px; }
+.field-error-row { display: flex; gap: 7px; }
+.field-error-row[hidden] { display: none; }
 .otp-boxes input[aria-invalid="true"] { border-color: #d33; }
 .otp-boxes input:disabled { background: #f6f7f8; color: #6b7280; }
 #resendLink:disabled { cursor: not-allowed; }
@@ -289,7 +297,50 @@ body[data-theme="dark"] .inline-wall .field-error {
 #otpEdit, #resendLink:not(:disabled) { color: var(--brand); font-weight: 700; }
 #otpEdit:hover, #resendLink:not(:disabled):hover { text-decoration: underline; color: var(--brand); }
 .demo-note { margin-top: 16px; font-size: 11px; text-align: center; color: #64717b; background: #f4f7f8; padding: 8px; border-radius: 4px; }
-.toast { max-width: calc(100% - 32px); width: max-content; font-size: 12px; pointer-events: none; }
+.toast {
+  --toast-status: #58c955; --toast-track: #d5f0d2;
+  width: max-content; max-width: min(440px, calc(100% - 32px));
+  min-height: 60px; padding: 12px 14px 16px; gap: 10px;
+  top: max(110px, env(safe-area-inset-top, 0px)); right: 20px; bottom: auto; left: auto;
+  transform: translateY(-8px);
+  background: #fff; color: #111; border-radius: 8px;
+  font: 13px/1.45 'Noto Sans', 'Prajavani Text', sans-serif;
+  box-shadow: 0 8px 24px #00000029, 0 2px 6px #00000014; overflow: hidden;
+  visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.toast.show { visibility: visible; pointer-events: auto; transform: translateY(0); }
+.toast-icon { flex: 0 0 26px; width: 26px; height: 26px; color: var(--toast-status); }
+.toast-icon-error { display: none; }
+.toast[data-type="error"] { --toast-status: #d64545; --toast-track: #f8dada; }
+.toast[data-type="error"] .toast-icon-success { display: none; }
+.toast[data-type="error"] .toast-icon-error { display: block; }
+.toast[data-type="error"] .toast-track { display: none; }
+#toastMsg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.toast-retry { flex: 0 0 auto; min-width: 48px; min-height: 28px; padding: 4px 6px; border: 0; border-radius: 4px; background: transparent; color: #b42318; font: inherit; font-weight: 600; cursor: pointer; }
+.toast-retry[hidden] { display: none; }
+.toast-retry:hover { background: #fff5f5; }
+.toast-retry.btn-loading::after { width: 14px; height: 14px; border-color: #d6454533; border-top-color: #d64545; }
+.toast-close { flex: 0 0 28px; width: 28px; height: 28px; padding: 5px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; color: #454545; cursor: pointer; }
+.toast-close svg { width: 18px; height: 18px; }
+.toast-close:hover { background: #f2f3f4; }
+.toast-track { position: absolute; inset: auto 0 0; height: 4px; background: var(--toast-track); }
+.toast-progress { width: 100%; height: 100%; background: var(--toast-status); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 720px) {
+  .toast {
+    top: auto; right: 0; left: 0; bottom: var(--toast-bottom-offset, 0px);
+    width: 100%; max-width: none; min-height: 56px;
+    padding: 10px 12px calc(14px + var(--toast-safe-bottom, env(safe-area-inset-bottom, 0px)));
+    gap: 8px; font-size: 12px; border-radius: 8px 8px 0 0;
+    transform: translateY(8px);
+  }
+  .toast-icon { flex-basis: 24px; width: 24px; height: 24px; }
+  .toast[data-type="error"] { column-gap: 10px; padding-inline: 12px; }
+  .toast[data-type="error"] .toast-icon { flex-basis: 22px; width: 22px; height: 22px; }
+  .toast[data-type="error"] #toastMsg { line-height: 1.6; }
+  .toast-retry { min-height: 34px; min-width: 48px; padding: 6px; white-space: nowrap; }
+  .toast[data-type="error"] .toast-close { flex-basis: 24px; width: 24px; padding: 3px; }
+}
 @media(max-width: 720px) {
   .inline-wall[data-version] .wall-body { padding-inline: 16px; }
   .inline-wall[data-version] .wall-head h2 { text-align: left; }
@@ -430,8 +481,8 @@ body[data-theme="light"] .inline-wall .wall-alt .sep { color: var(--border); }
 
 /* Sudha & Mayura — Kannada magazines under Prajavani. Mirror PV's taller Kannada copy and
    wordmark logo sizing. Colors derived from each magazine's masthead ink (Magazine repo). */
-body[data-brand="sudha"] { --nudge-background: linear-gradient(150deg, #3a0a12, #1c0609); }  /* Sudha maroon */
-body[data-brand="mayura"] { --nudge-background: linear-gradient(150deg, #04344a, #04161f); } /* Mayura blue */
+body[data-brand="sudha"] { --nudge-background: linear-gradient(150deg, #340a0c, #190607); }  /* Sudha maroon */
+body[data-brand="mayura"] { --nudge-background: linear-gradient(150deg, #06201f, #030f0e); } /* Mayura deep green */
 /* Login splash carousel = magazine issue covers (from the Magazine repo). */
 body[data-brand="sudha"] .sp-building { background-image: url('assets/covers/sudha-1.jpg'); background-position: center top; }
 body[data-brand="sudha"] .sp-founder { background-image: url('assets/covers/sudha-2.jpg'); background-position: center top; }

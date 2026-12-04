@@ -48,8 +48,8 @@
       auth_intro_mobile: '',
       ctx_wall: '',
       auth_intro_email: '',
-      auth_intro_otp: 'One quick step, and you’re back to the story.',
-      tab_mobile: 'Mobile', otp_hint: 'We\'ll text you a 6-digit code to verify your number.', email_hint: 'We\'ll send you a 6-digit code to verify your email.',
+      auth_intro_otp: 'One quick step, and you’re back to trusted journalism.',
+      tab_mobile: 'Mobile', otp_hint: 'We\'ll send you a 6-digit code to verify your number.', email_hint: 'We\'ll send you a 6-digit code to verify your email.',
       email_address: 'Email address', ph_email: 'Enter email id', err_email: 'Enter a valid email address',
       send_code: 'Get OTP', use_mobile: 'Use mobile number instead', other_ways: 'other ways to log in',
       google_demo: 'Google sign-in is simulated in this prototype.', demo_continue: 'Continue as demo reader →',
@@ -132,97 +132,204 @@
   }
   let timer, toastTimer, opener;
   const pendingActions = new Map();
+  let toastRetryAction = null, toastRetrying = false;
+  const TECHNICAL_ERRORS = new Set(['network', 'timeout', 'service', 'resendFailed']);
   const entryFields = [
     { input: 'phoneInput', row: 'phoneRow', errorId: 'phoneErr', button: 'sendOtp', method: 'mobile' },
     { input: 'wallPhone', row: 'wallPhoneRow', errorId: 'wallPhoneErr', button: 'wallSendOtp', method: 'mobile' },
     { input: 'emailInput', row: 'emailField', errorId: 'emailErr', button: 'emailContinue', method: 'email' }
   ];
   let requestBlockedUntil = 0, requestCooldown;
-  const validEmail = value => value.length <= 254 && /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(value) && !value.split('@')[0].startsWith('.') && !value.split('@')[0].endsWith('.') && !value.split('@')[0].includes('..');
+  function validEmail(value) {
+    const parts = value.split('@');
+    if (value.length > 254 || parts.length !== 2) return false;
+    const [name, domain] = parts, labels = domain.split('.'), ending = labels[labels.length - 1];
+    return name.length <= 64 && /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(name)
+      && labels.length >= 2 && labels.every(label => label.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label))
+      && ending.length >= 2 && !/^\d+$/.test(ending);
+  }
+  const isTyped = e => ['insertText', 'insertCompositionText'].includes(e.inputType);
+  // Ignores typed spaces, and removes spaces around pasted or autofilled text. Spaces inside pasted
+  // text stay, so joining separate words can't turn them into a valid-looking email.
+  function cleanEmail(input, before, e) {
+    const value = input.value;
+    if (!/\s/.test(value)) return;
+    const afterCaret = value.slice(input.selectionEnd).trimEnd().length;
+    let next = value;
+    const typed = isTyped(e);
+    if (typed || ['insertFromPaste', 'insertFromDrop'].includes(e.inputType)) {
+      // Find the added text by comparing with the previous value.
+      const shorter = Math.min(before.length, value.length);
+      let start = 0, end = 0;
+      while (start < shorter && before[start] === value[start]) start++;
+      while (end < shorter - start && before[before.length - 1 - end] === value[value.length - 1 - end]) end++;
+      const added = value.slice(start, value.length - end);
+      const kept = typed ? added.replace(/\s+/g, '') : added.trim();
+      // If only spaces were added, keep the previous value, even if text was selected.
+      if (added && !kept) next = before;
+      else next = value.slice(0, start) + kept + value.slice(value.length - end);
+    }
+    next = next.trim();
+    if (next === value) return;
+    input.value = next;
+    const caret = Math.max(0, next.length - afterCaret);
+    input.setSelectionRange(caret, caret);
+  }
   function fieldMessage(key) {
     const kn = brandMeta[state.brand].kn;
     const messages = kn ? {
-      requiredPhone: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', phoneLength: 'ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',
-      phoneInvalid: 'ಮಾನ್ಯವಾದ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', requiredEmail: 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.',
-      phoneCountry: 'ಭಾರತೀಯ +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗಳನ್ನು ಮಾತ್ರ ಬೆಂಬಲಿಸಲಾಗುತ್ತದೆ.', phoneTooLong: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ 10 ಅಂಕಿಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಿರಬೇಕು.',
+      requiredPhone: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', phoneLength: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯು ನಿಖರವಾಗಿ 10 ಅಂಕಿಗಳನ್ನು ಹೊಂದಿರಬೇಕು.',
+      phoneInvalid: 'ಮಾನ್ಯವಾದ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ. ಇದು 6, 7, 8 ಅಥವಾ 9 ರಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು.', requiredEmail: 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.',
+      phoneCountry: 'ಭಾರತೀಯ +91 ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗಳನ್ನು ಮಾತ್ರ ಬೆಂಬಲಿಸಲಾಗುತ್ತದೆ.',
       phoneHint: '',
-      emailInvalid: 'ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.',
-      timeout: 'ಇದು ನಿರೀಕ್ಷೆಗಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      service: 'ಈಗ ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      network: 'ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      emailInvalid: 'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ. ಮಾದರಿ: name@example.com',
+      timeout: 'ವಿನಂತಿಯ ಸಮಯ ಮೀರಿದೆ.',
+      service: 'ಸೇವೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.',
+      network: 'ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ.',
       rate: 'ಹೆಚ್ಚಿನ ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
     } : {
-      requiredPhone: 'Enter your mobile number.', phoneLength: 'Enter a valid 10-digit mobile number',
-      phoneInvalid: 'Enter a valid Indian mobile number.', requiredEmail: 'Enter your email address.',
-      phoneCountry: 'Only Indian mobile numbers with country code +91 are supported.', phoneTooLong: 'Your mobile number must contain only 10 digits.',
+      requiredPhone: 'Enter your mobile number.', phoneLength: 'Mobile Number should be exactly 10 digits',
+      phoneInvalid: 'Enter a valid Indian Mobile Number. Starts with 6, 7, 8 or 9.', requiredEmail: 'Enter your email address.',
+      phoneCountry: 'Only Indian mobile numbers with country code +91 are supported.',
       phoneHint: '',
-      emailInvalid: 'Enter a valid email address',
-      timeout: 'This is taking longer than expected. Please try again.',
-      service: 'We couldn’t send the code right now. Please try again later.',
-      network: 'We couldn’t send the code. Check your internet connection and try again.',
+      emailInvalid: 'Please enter a valid email address. Format: name@example.com',
+      timeout: 'Request timed out.',
+      service: 'Service temporarily unavailable.',
+      network: 'No internet connection.',
       rate: 'Too many attempts. Please try again in {s}s.'
     };
     return messages[key].replace('{s}', Math.max(0, Math.ceil((requestBlockedUntil - Date.now()) / 1000)));
   }
-  function fieldError(field, key) {
-    field.error = key;
-    const error = $(field.errorId);
-    const message = key ? fieldMessage(key) : '';
-    if (error.querySelector('span').textContent !== message) error.querySelector('span').textContent = message;
-    error.querySelector('source').media = brandMeta[state.brand].kn ? '(max-width: 720px)' : 'not all';
-    error.classList.toggle('show', Boolean(key));
-    if (field.method === 'mobile') $(field.input + 'Hint').hidden = Boolean(key) || !fieldMessage('phoneHint');
-    const invalid = Boolean(key && !['network', 'rate', 'timeout', 'service'].includes(key));
+  // field.error is a single message that shows alone. Phone fields also keep field.checks
+  // (starting digit, length), which can show together when there is no field.error.
+  function fieldError(field, key, retry) {
+    if (TECHNICAL_ERRORS.has(key)) {
+      toast(fieldMessage(key), 'error', retry);
+      field.error = null;
+    } else field.error = key;
+    showErrors(field);
+  }
+  function showErrors(field) {
+    // A new error can move buttons, so wait for the current press to finish (see endPress).
+    if (pressing && field.method === 'mobile') return;
+    const keys = field.error ? [field.error] : field.checks || [];
+    // The length error always uses the second row, so screen readers only announce the row that changed.
+    field.errorRows.forEach((row, i) => {
+      const key = keys.find(k => (k === 'phoneLength' ? 1 : 0) === i);
+      const message = key ? fieldMessage(key) : '';
+      if (row.querySelector('span').textContent !== message) row.querySelector('span').textContent = message;
+      row.querySelector('source').media = brandMeta[state.brand].kn ? '(max-width: 720px)' : 'not all';
+      if (field.method === 'mobile') row.hidden = !key;
+    });
+    $(field.errorId).classList.toggle('show', keys.length > 0);
+    if (field.method === 'mobile') $(field.input + 'Hint').hidden = keys.length > 0 || !fieldMessage('phoneHint');
+    const invalid = keys.some(key => !['network', 'rate', 'timeout', 'service'].includes(key));
     $(field.row).classList.toggle('err', invalid);
     $(field.input).setAttribute('aria-invalid', String(invalid));
   }
+  // Clears errors and timers but keeps the entered value. A full number counts as already checked,
+  // so deleting a digit (e.g. after Edit on the OTP screen) shows the length error straight away.
+  function resetField(field) {
+    clearTimeout(field.lengthTimer);
+    field.lengthTimer = null;
+    field.checks = [];
+    field.value = $(field.input).value;
+    field.lengthChecked = /^\d{10}$/.test(field.value);
+    fieldError(field, null);
+  }
+  let pressing = false, pressTimer;
+  function endPress() {
+    clearTimeout(pressTimer);
+    if (!pressing) return;
+    pressing = false;
+    entryFields.forEach(showErrors);
+  }
+  // Touch sends pointerup before its mousedown and click, so track both sets of events.
+  ['pointerdown', 'mousedown'].forEach(type => window.addEventListener(type, e => {
+    if (e.button !== 0) return;
+    clearTimeout(pressTimer);
+    pressing = true;
+  }, true));
+  ['pointerup', 'mouseup'].forEach(type => window.addEventListener(type, e => {
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(endPress, ['touch', 'pen'].includes(e.pointerType) ? 400 : 0);
+  }, true));
+  // By the time click fires its target is fixed, so showing an error can no longer break it.
+  ['click', 'pointercancel', 'contextmenu'].forEach(type => window.addEventListener(type, endPress, true));
+  window.addEventListener('blur', e => { if (e.target === window) endPress(); });
   function refreshEntryButtons() {
     const blocked = Date.now() < requestBlockedUntil;
     entryFields.forEach(field => {
       const input = $(field.input), busy = pendingActions.has($(field.button));
-      const value = input.value.trim();
-      $(field.button).disabled = busy || blocked || (field.method === 'mobile' ? !/^\d{10}$/.test(value) : !validEmail(value));
+      // Enabled from the first character, even if the entry is invalid: requestOtp() explains what is wrong.
+      $(field.button).disabled = busy || !input.value;
       input.disabled = busy;
       if (field.method === 'mobile') {
         $(field.input + 'Hint').textContent = fieldMessage('phoneHint');
-        $(field.input + 'Hint').hidden = Boolean(field.error) || !fieldMessage('phoneHint');
       }
       $(field.button).setAttribute('aria-busy', String(busy));
-      if (blocked && !busy) fieldError(field, 'rate');
-      else if (field.error === 'rate' && !blocked) fieldError(field, null);
-      else if (field.error) fieldError(field, field.error);
+      if (blocked && !busy) field.error = 'rate';
+      else if (field.error === 'rate' && !blocked) field.error = null;
+      showErrors(field);
     });
   }
-  function normalizePhone(value) {
+  function parsePhone(value) {
     const raw = value.trim();
     if (/^(?:\+|00)/.test(raw) && !/^(?:\+91|0091)/.test(raw)) return raw;
     let digits = raw.replace(/\D/g, '');
     if (/^\+91/.test(raw)) digits = digits.slice(2);
     else if (/^0091/.test(raw)) digits = digits.slice(4);
     else if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    // Only a pasted or autofilled number can have 11 digits here; an 11th typed digit is ignored.
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
     return digits;
   }
-  function phoneError(value) {
-    if (/^(?:\+|00)/.test(value)) return 'phoneCountry';
-    if (value.length > 10) return 'phoneTooLong';
-    if (!/^\d{10}$/.test(value)) return 'phoneLength';
-    return /^[6-9]\d{9}$/.test(value) ? null : 'phoneInvalid';
+  // Cap at 10 digits only after removing +91. Keep a leading + so a shortened
+  // foreign number still fails validation instead of passing as an Indian one.
+  function normalizePhone(value) {
+    const phone = parsePhone(value);
+    return (phone.startsWith('+') ? '+' : '') + phone.replace(/\D/g, '').slice(0, 10);
+  }
+  const LENGTH_CHECK_FROM = 6, LENGTH_CHECK_DELAY = 3000;
+  // Updates a phone field's live checks. The first length check waits 3s from the 6th digit; typing
+  // doesn't restart the wait. Reaching 10 digits counts as that first check. `now` skips the wait
+  // (leaving the field or Get OTP). Emptying the field starts over.
+  function checkPhone(field, now = false) {
+    const value = field.value = $(field.input).value;
+    const country = /^(?:\+|00)/.test(value);
+    if (!value) field.lengthChecked = false;
+    else if (!country && (now || value.length === 10)) field.lengthChecked = true;
+    if (country || field.lengthChecked || value.length < LENGTH_CHECK_FROM) {
+      clearTimeout(field.lengthTimer);
+      field.lengthTimer = null;
+    } else field.lengthTimer ??= setTimeout(() => checkPhone(field, true), LENGTH_CHECK_DELAY);
+    field.checks = [];
+    if (country) {
+      // While typing, "+" and "+9" could still become +91.
+      if (now || !/^\+9?$/.test(value)) field.checks.push('phoneCountry');
+    } else if (value) {
+      if (!/^[6-9]/.test(value)) field.checks.push('phoneInvalid');
+      if (field.lengthChecked && value.length !== 10) field.checks.push('phoneLength');
+    }
+    showErrors(field);
   }
   function requestOtp(field, complete) {
     const input = $(field.input), button = $(field.button);
-    if (button.disabled) return;
+    if (pendingActions.has(button)) return;
+    dismissTechnicalToast();
+    if (Date.now() < requestBlockedUntil) { fieldError(field, 'rate'); return; }
     input.value = field.method === 'mobile' ? normalizePhone(input.value) : input.value.trim();
-    const value = input.value;
-    const error = field.method === 'mobile'
-      ? (!value ? 'requiredPhone' : phoneError(value))
-      : (!value ? 'requiredEmail' : !validEmail(value) ? 'emailInvalid' : null);
-    fieldError(field, error);
-    if (error) { input.focus(); return; }
+    const value = field.value = input.value;
+    if (field.method === 'mobile') checkPhone(field, true);
+    fieldError(field, field.method === 'mobile'
+      ? (!value ? 'requiredPhone' : null)
+      : (!value ? 'requiredEmail' : !validEmail(value) ? 'emailInvalid' : null));
+    if (field.error || field.checks.length) { input.focus(); return; }
     const scenario = $('requestScenario').value;
     $('requestScenario').value = 'success';
     withBusy(button, () => {
-      if (!navigator.onLine || scenario === 'network') fieldError(field, 'network');
-      else if (scenario === 'timeout' || scenario === 'service') fieldError(field, scenario);
+      if (!navigator.onLine || scenario === 'network') fieldError(field, 'network', () => requestOtp(field, complete));
+      else if (scenario === 'timeout' || scenario === 'service') fieldError(field, scenario, () => requestOtp(field, complete));
       else if (scenario === 'rate') {
         requestBlockedUntil = Date.now() + 30000;
         fieldError(field, 'rate');
@@ -237,32 +344,79 @@
     refreshEntryButtons();
   }
   entryFields.forEach(field => {
-    $(field.errorId).replaceChildren($('fieldErrorTemplate').content.cloneNode(true));
+    const errorBox = $(field.errorId);
+    // Phone fields have a separate alert row for each error; email uses its box as the only row.
+    field.errorRows = field.method === 'mobile' ? [0, 1].map(() => {
+      const row = document.createElement('div');
+      row.className = 'field-error-row';
+      row.setAttribute('role', 'alert');
+      row.setAttribute('aria-atomic', 'true');
+      row.hidden = true;
+      errorBox.append(row);
+      return row;
+    }) : [errorBox];
+    field.errorRows.forEach(row => row.replaceChildren($('fieldErrorTemplate').content.cloneNode(true)));
+    field.checks = [];
     const input = $(field.input);
-    input.addEventListener('input', () => {
-      if (field.method === 'mobile') input.value = normalizePhone(input.value);
-      const error = field.method === 'mobile' ? phoneError(input.value) : null;
-      fieldError(field, ['phoneCountry', 'phoneTooLong'].includes(error) ? error : null);
+    field.value = input.value;
+    const allSelected = () => Boolean(input.value) && input.selectionStart === 0 && input.selectionEnd === input.value.length;
+    input.addEventListener('beforeinput', e => {
+      field.before = input.value;
+      field.replacing = field.method === 'mobile' && /^insert/.test(e.inputType) && allSelected();
+      // Some phone keyboards don't allow this to be cancelled; cleanEmail() handles those.
+      if (field.method === 'email' && isTyped(e) && /^\s+$/.test(e.data || '')) e.preventDefault();
+    });
+    input.addEventListener('input', e => {
+      dismissTechnicalToast();
+      if (field.method === 'mobile') {
+        // Ignore an extra character typed anywhere in a full number; trimming the end would change the number.
+        if (isTyped(e) && /^\d{10}$/.test(field.before) && input.value.length > 10) {
+          const caret = Math.max(0, input.selectionStart - (input.value.length - 10));
+          input.value = field.before;
+          input.setSelectionRange(caret, caret);
+          return;
+        }
+        const value = normalizePhone(input.value);
+        if (input.value !== value) input.value = value;
+        const replacing = field.replacing;
+        field.replacing = false;
+        if (value === field.value) return; // ignored input, such as a letter
+        if (replacing) resetField(field); // a new number, so start over
+        field.error = null;
+        checkPhone(field);
+      } else {
+        cleanEmail(input, field.value, e);
+        if (input.value === field.value) return; // ignored input, such as a space
+        field.value = input.value;
+        fieldError(field, null); // email is only checked by requestOtp()
+      }
       refreshEntryButtons();
     });
-    input.addEventListener('blur', () => {
-      if (input.disabled) return;
-      const value = input.value.trim();
-      // Leave untouched/empty fields quiet; explain incomplete entries after leaving them.
-      if (!value) return;
-      if (field.method === 'email') {
-        input.value = value;
-        if (!validEmail(value)) fieldError(field, 'emailInvalid');
-      } else fieldError(field, phoneError(value));
+    if (field.method === 'mobile') input.addEventListener('blur', () => {
+      // Leave empty fields quiet; explain incomplete numbers after leaving them.
+      if (input.disabled || !input.value) return;
+      checkPhone(field, true);
       refreshEntryButtons();
     });
     if (field.method === 'mobile') input.addEventListener('paste', e => {
-      const pasted = e.clipboardData.getData('text');
       e.preventDefault();
+      const number = normalizePhone(e.clipboardData.getData('text'));
       const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? start;
-      input.value = input.value.slice(0, start) + pasted + input.value.slice(end);
+      const room = 10 - (input.value.length - (end - start));
+      const replacing = allSelected();
+      // A complete number replaces the field; joining it to existing digits could form a different valid number.
+      if (number.startsWith('+') || number.length === 10) input.value = number;
+      else if (number && room > 0) input.setRangeText(number.slice(0, room), start, end, 'end');
+      else return;
+      field.replacing = replacing;
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
+  });
+  // Browsers can restore field values after a refresh without an input event.
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) return; // returning to a kept page: its state is already correct
+    entryFields.filter(field => $(field.input).value !== field.value).forEach(resetField);
+    refreshEntryButtons();
   });
   const locked = () => !state.signedIn && state.article >= FREE_LIMIT;
   function render() {
@@ -383,6 +537,7 @@
     }
   });
   function hideDialogs(restore = false) {
+    resetField(entryFields[0]); // stop the popup's length timer; must run before the refresh in cancelPendingActions
     cancelPendingActions();
     const page = loginPage;
     const restorePage = document.body.classList.contains('login-scroll-locked');
@@ -422,6 +577,7 @@
   }
   // Simulated network latency so submit actions show a spinner (and block double-taps).
   function cancelPendingActions() {
+    if ($('toast').dataset.type === 'error') dismissToast();
     pendingActions.forEach((timeout, btn) => {
       clearTimeout(timeout);
       btn.classList.remove('btn-loading');
@@ -439,6 +595,7 @@
       pendingActions.delete(btn);
       btn.classList.remove('btn-loading'); btn.disabled = false;
       done();
+      if (toastRetrying && !pendingActions.size) dismissToast();
     }, delay);
     pendingActions.set(btn, timeout);
   }
@@ -453,9 +610,9 @@
     $('stepOtp').classList.add('grid-hidden');
     $('authTitle').textContent = method === 'mobile' ? L().auth_title_mobile : L().auth_title_email;
     $('authIntro').textContent = (state.loginContext && L()[state.loginContext]) || (method === 'mobile' ? L().auth_intro_mobile : L().auth_intro_email);
-    document.querySelectorAll('.err-msg').forEach(el => el.classList.remove('show'));
-    document.querySelectorAll('.err').forEach(el => el.classList.remove('err'));
-    entryFields.forEach(field => fieldError(field, null));
+    document.querySelectorAll('#loginOverlay .err-msg').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('#loginOverlay .err').forEach(el => el.classList.remove('err'));
+    entryFields.filter(field => field.input !== 'wallPhone').forEach(resetField);
     refreshEntryButtons();
     clearInterval(timer);
   }
@@ -470,7 +627,7 @@
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  $('brandSeg').onclick = e => { const b = e.target.closest('[data-brand]'); if (b) { state.brand = b.dataset.brand; render(); } };
+  $('brandSeg').onclick = e => { const b = e.target.closest('[data-brand]'); if (b) { dismissToast(); state.brand = b.dataset.brand; render(); } };
   $('themeSeg').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) { state.theme = b.dataset.theme; render(); } };
   $('versionSeg').onclick = e => { const b = e.target.closest('[data-version]'); if (b) { state.version = b.dataset.version; render(); } };
   $('nextBtn').onclick = next;
@@ -527,6 +684,29 @@
   $('emailOption').onclick = () => { setMethod('email'); $('emailInput').focus(); };
   $('mobileSwitch').onclick = () => { setMethod('mobile'); $('phoneInput').focus(); };
   const inputs = [...$('otpBoxes').querySelectorAll('input')];
+  const codeComplete = () => inputs.every(i => /^\d$/.test(i.value));
+  const enteredCode = () => inputs.map(i => i.value).join('');
+  // Digits always fill left to right. The only box that takes focus is the next empty one (the last box when full).
+  const entryBox = () => inputs.find(i => !i.value) || inputs[5];
+  function focusEntry() {
+    const box = entryBox();
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(box.value.length, box.value.length);
+  }
+  function setCode(digits) {
+    inputs.forEach((input, i) => { const digit = digits[i] || ''; if (input.value !== digit) input.value = digit; });
+  }
+  $('otpBoxes').addEventListener('mousedown', e => {
+    // Let the browser handle a tap on the empty entry box; send any other tap there.
+    if (e.target === entryBox() && !e.target.value) return;
+    e.preventDefault();
+    focusEntry();
+  });
+  let codeRejected = false; // a wrong code is still showing
+  let codeWasComplete = false; // as of the last refresh; lets auto-submit fire only when the code becomes complete
+  // Keep focus in the field while a submit button is pressed. Otherwise the blur error
+  // appears mid-click, moves the button, and the click can miss it.
+  [...entryFields.map(field => field.button), 'verifyOtp'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
   const otpSessions = new Map();
   let activeChallenge = null, otpErrorKey = null, resendErrorKey = null;
   ['otpErr', 'otpResendErr'].forEach(id => $(id).replaceChildren($('fieldErrorTemplate').content.cloneNode(true)));
@@ -536,19 +716,19 @@
       incomplete: 'ಪೂರ್ಣ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.', incorrect: 'ನೀವು ನಮೂದಿಸಿದ ಕೋಡ್ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
       expired: 'ಈ ಕೋಡ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸ ಕೋಡ್ ಪಡೆಯಿರಿ.',
       verifyLimit: 'ಹೆಚ್ಚಿನ ತಪ್ಪು ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      network: 'ಕೋಡ್ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      timeout: 'ಪರಿಶೀಲನೆ ನಿರೀಕ್ಷೆಗಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      service: 'ಈಗ ಕೋಡ್ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      resendFailed: 'ಹೊಸ ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      network: 'ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ.',
+      timeout: 'ವಿನಂತಿಯ ಸಮಯ ಮೀರಿದೆ.',
+      service: 'ಸೇವೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.',
+      resendFailed: 'ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ.',
       resendLimit: 'ಹೆಚ್ಚಿನ ಕೋಡ್ ವಿನಂತಿಗಳು ಬಂದಿವೆ. {s} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
     } : {
       incomplete: 'Enter the complete 6-digit code.', incorrect: 'The code you entered is incorrect. Try again.',
       expired: 'This code has expired. Request a new one.',
       verifyLimit: 'Too many incorrect attempts. Please try again in {s}s.',
-      network: 'We couldn’t verify the code. Check your connection and try again.',
-      timeout: 'Verification is taking longer than expected. Please try again.',
-      service: 'We couldn’t verify the code right now. Please try again later.',
-      resendFailed: 'We couldn’t send a new code. Please try again.',
+      network: 'No internet connection.',
+      timeout: 'Request timed out.',
+      service: 'Service temporarily unavailable.',
+      resendFailed: 'Couldn’t resend the code.',
       resendLimit: 'Too many code requests. Please try again in {s}s.'
     };
     const until = key === 'verifyLimit' ? activeChallenge?.verifyBlockedUntil : activeChallenge?.resendBlockedUntil;
@@ -566,10 +746,13 @@
     if (c && now >= c.verifyBlockedUntil && otpErrorKey === 'verifyLimit') { otpErrorKey = null; c.attempts = 0; }
     if (c && now >= c.resendBlockedUntil && resendErrorKey === 'resendLimit') resendErrorKey = null;
     if (c && now >= c.expiresAt && !busy && !['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = 'expired';
-    const blocked = Boolean(c && now < c.verifyBlockedUntil);
-    $('verifyOtp').disabled = !c || busy || blocked || now >= c.expiresAt || !inputs.every(i => /^\d$/.test(i.value));
+    // Enabled from the first digit, even if the code is incomplete: verify() explains what is wrong.
+    $('verifyOtp').disabled = pendingActions.has($('verifyOtp')) || inputs.every(i => !i.value);
+    codeWasComplete = codeComplete();
+    if (inputs.every(i => !i.value)) codeRejected = false;
     inputs.forEach(input => {
       input.disabled = busy;
+      input.tabIndex = input === entryBox() ? 0 : -1; // Tab leaves the code instead of moving between boxes
       input.setAttribute('aria-invalid', String(['incomplete', 'incorrect', 'expired'].includes(otpErrorKey)));
     });
     $('otpEdit').disabled = busy;
@@ -580,7 +763,20 @@
     renderOtpError('otpErr', otpErrorKey);
     renderOtpError('otpResendErr', resendErrorKey);
   }
-  function clearCode() { inputs.forEach(i => i.value = ''); otpErrorKey = null; refreshOtpControls(); }
+  function codeEdited() {
+    dismissTechnicalToast();
+    if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null;
+    $('otpResendStatus').hidden = true;
+    refreshOtpControls();
+  }
+  function clearCode() { setCode(''); codeEdited(); focusEntry(); }
+  function deleteDigit() {
+    if (codeRejected) { clearCode(); return; }
+    if (!enteredCode()) return;
+    setCode(enteredCode().slice(0, -1));
+    codeEdited();
+    focusEntry();
+  }
   function countdown() {
     clearInterval(timer);
     refreshOtpControls();
@@ -614,13 +810,34 @@
   $('otpEdit').onclick = () => { setMethod(state.method); $(state.method === 'mobile' ? 'phoneInput' : 'emailInput').focus(); };
   inputs.forEach((input, index) => {
     input.setAttribute('aria-label', `Verification code digit ${index + 1}`);
-    input.oninput = () => { input.value = input.value.replace(/\D/g, '').slice(-1); if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null; $('otpResendStatus').hidden = true; refreshOtpControls(); if (input.value && index < 5) inputs[index + 1].focus(); };
-    input.onkeydown = e => { if (e.key === 'Backspace' && !input.value && index > 0) inputs[index - 1].focus(); };
-    input.onpaste = e => { e.preventDefault(); const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); inputs.forEach(i => i.value = ''); [...digits].forEach((digit, i) => inputs[i].value = digit); if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null; refreshOtpControls(); inputs[Math.min(digits.length, 5)].focus(); };
+    input.onfocus = () => { if (input !== entryBox()) focusEntry(); };
+    input.onkeydown = e => { if (e.key === 'Backspace') { e.preventDefault(); deleteDigit(); } };
+    // Android keyboards may not report Backspace in keydown, so also catch the deletion itself.
+    input.onbeforeinput = e => { if (/^delete.*Backward$/.test(e.inputType) && e.cancelable) { e.preventDefault(); deleteDigit(); } };
+    input.oninput = e => {
+      if (codeRejected && e.inputType?.startsWith('delete')) { clearCode(); return; }
+      input.value = input.value.replace(/\D/g, '').slice(-1);
+      setCode(enteredCode()); // close any gap
+      const justCompleted = codeComplete() && !codeWasComplete;
+      codeEdited();
+      focusEntry();
+      if (justCompleted) verify();
+    };
+    input.onpaste = e => {
+      e.preventDefault();
+      const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+      if (!digits) return;
+      codeRejected = false;
+      setCode(digits);
+      codeEdited();
+      focusEntry();
+      if (codeComplete()) verify();
+    };
     input.onblur = e => { if (!e.relatedTarget?.closest('#otpBoxes') && !pendingActions.size && inputs.some(i => i.value) && !inputs.every(i => i.value) && !otpErrorKey) { otpErrorKey = 'incomplete'; refreshOtpControls(); } };
   });
   $('resendLink').onclick = () => {
     if ($('resendLink').disabled || !activeChallenge) return;
+    dismissTechnicalToast();
     const scenario = $('otpResendScenario').value, c = activeChallenge;
     $('otpResendScenario').value = 'success'; resendErrorKey = null; $('otpResendStatus').hidden = true;
     withBusy($('resendLink'), () => {
@@ -634,20 +851,109 @@
         inputs.forEach(i => i.value = '');
         otpErrorKey = Date.now() < c.verifyBlockedUntil ? 'verifyLimit' : null;
         $('otpResendStatus').textContent = L().toast_resent; $('otpResendStatus').hidden = false;
-        toast(L().toast_resent); inputs[0].focus();
+        toast(L().toast_resent);
       }
-      refreshOtpControls();
+      if (TECHNICAL_ERRORS.has(resendErrorKey)) {
+        toast(otpMessage(resendErrorKey), 'error', () => $('resendLink').click());
+        resendErrorKey = null;
+      }
+      refreshOtpControls(); // re-enables the boxes, so it must run before focusing
+      focusEntry();
     });
     refreshOtpControls();
   };
   $('otpSkipCountdown').onclick = () => { if (activeChallenge && !pendingActions.size) { activeChallenge.resendReadyAt = 0; refreshOtpControls(); } };
-  function toast(message) { $('toastMsg').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 4000); }
+  const TOAST_DURATION = 5000;
+  let toastProgressAnimation;
+  function positionToast() {
+    let offset = 0;
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      const viewport = window.visualViewport;
+      if (viewport) offset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
+      // Bottom bars can opt in with data-toast-obstruction or data-bottom-nav.
+      document.querySelectorAll('#sticky-bottom-navbar, [data-bottom-nav], [data-toast-obstruction], .bottom-nav, .bottom-navigation, nav').forEach(bar => {
+        const style = getComputedStyle(bar), rect = bar.getBoundingClientRect();
+        if (['fixed', 'sticky'].includes(style.position) && style.bottom !== 'auto' &&
+            style.visibility !== 'hidden' && Number(style.opacity) > 0 &&
+            rect.width > 0 && rect.height > 0 && rect.top >= innerHeight * .65 && rect.top < innerHeight) {
+          offset = Math.max(offset, innerHeight - rect.top);
+        }
+      });
+    }
+    const el = $('toast'), value = `${Math.ceil(offset)}px`;
+    if (el.style.getPropertyValue('--toast-bottom-offset') !== value) el.style.setProperty('--toast-bottom-offset', value);
+    const safeBottom = offset ? '0px' : 'env(safe-area-inset-bottom, 0px)';
+    if (el.style.getPropertyValue('--toast-safe-bottom') !== safeBottom) el.style.setProperty('--toast-safe-bottom', safeBottom);
+  }
+  let toastPositionFrame;
+  function queueToastPosition() {
+    if (!$('toast').classList.contains('show') || toastPositionFrame) return;
+    toastPositionFrame = requestAnimationFrame(() => { toastPositionFrame = null; positionToast(); });
+  }
+  window.addEventListener('resize', queueToastPosition);
+  window.addEventListener('scroll', queueToastPosition, { passive: true });
+  window.visualViewport?.addEventListener('resize', queueToastPosition);
+  window.visualViewport?.addEventListener('scroll', queueToastPosition);
+  new MutationObserver(records => {
+    if (records.some(record => !$('toast').contains(record.target))) queueToastPosition();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+  function dismissToast() {
+    clearTimeout(toastTimer);
+    toastProgressAnimation?.cancel();
+    $('toast').classList.remove('show');
+    toastRetryAction = null;
+    toastRetrying = false;
+    $('toastRetry').disabled = false;
+    $('toastRetry').classList.remove('btn-loading');
+    $('toastRetry').setAttribute('aria-busy', 'false');
+  }
+  function dismissTechnicalToast() {
+    if ($('toast').dataset.type === 'error' && !toastRetrying) dismissToast();
+  }
+  function toast(message, type = 'success', retry = null) {
+    dismissToast();
+    $('toast').dataset.type = type;
+    $('toast').setAttribute('role', type === 'error' ? 'alert' : 'status');
+    $('toast').setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+    positionToast();
+    $('toastMsg').textContent = message;
+    toastRetryAction = retry;
+    $('toastRetry').hidden = !retry;
+    $('toastRetry').textContent = brandMeta[state.brand].kn ? 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' : 'Retry';
+    $('toastClose').setAttribute('aria-label', brandMeta[state.brand].kn ? 'ಸೂಚನೆ ಮುಚ್ಚಿ' : 'Close notification');
+    $('toast').classList.add('show');
+    if (type === 'error') return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('toastProgress').style.transform = reducedMotion ? 'scaleX(1)' : 'scaleX(0)';
+    if (!reducedMotion) toastProgressAnimation = $('toastProgress').animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: TOAST_DURATION, easing: 'linear', fill: 'forwards' }
+    );
+    toastTimer = setTimeout(dismissToast, TOAST_DURATION);
+  }
+  $('toastClose').onclick = dismissToast;
+  $('toastRetry').onclick = () => {
+    if (!toastRetryAction || toastRetrying) return;
+    const retry = toastRetryAction;
+    toastRetrying = true;
+    $('toastRetry').disabled = true;
+    $('toastRetry').classList.add('btn-loading');
+    $('toastRetry').setAttribute('aria-busy', 'true');
+    retry();
+    if (toastRetrying && !pendingActions.size) dismissToast();
+  };
   function success() { state.signedIn = true; hideDialogs(true); render(); toast(L().toast_login); }
   function verify() {
     if (!activeChallenge || pendingActions.has($('verifyOtp')) || pendingActions.has($('resendLink'))) return;
+    dismissTechnicalToast();
     if (Date.now() < activeChallenge.verifyBlockedUntil) { otpErrorKey = 'verifyLimit'; refreshOtpControls(); return; }
     if (Date.now() >= activeChallenge.expiresAt) { otpErrorKey = 'expired'; refreshOtpControls(); return; }
-    if (!inputs.every(i => /^\d$/.test(i.value))) { otpErrorKey = 'incomplete'; refreshOtpControls(); return; }
+    if (!codeComplete()) {
+      otpErrorKey = 'incomplete'; refreshOtpControls();
+      focusEntry();
+      updateLoginViewport(true);
+      return;
+    }
     const scenario = $('otpVerifyScenario').value, code = inputs.map(i => i.value).join(''), c = activeChallenge;
     $('otpVerifyScenario').value = 'normal'; otpErrorKey = null; $('otpResendStatus').hidden = true;
     withBusy($('verifyOtp'), () => {
@@ -660,7 +966,16 @@
         if (c.attempts >= 3) { c.verifyBlockedUntil = Date.now() + 30000; otpErrorKey = 'verifyLimit'; }
         else otpErrorKey = 'incorrect';
       } else { c.attempts = 0; success(); }
-      refreshOtpControls(); updateLoginViewport(true);
+      const technicalFailure = TECHNICAL_ERRORS.has(otpErrorKey);
+      if (technicalFailure) {
+        toast(otpMessage(otpErrorKey), 'error', verify);
+        otpErrorKey = null;
+      }
+      // Keep a rejected code visible; the next Backspace clears all six digits (see clearCode).
+      codeRejected = ['incorrect', 'verifyLimit'].includes(otpErrorKey);
+      refreshOtpControls();
+      if (otpErrorKey || technicalFailure) focusEntry();
+      updateLoginViewport(true);
     }, scenario === 'timeout' ? 10000 : 900);
     refreshOtpControls();
   }
@@ -672,10 +987,10 @@
     $('otpVerifyScenario').value = 'normal'; $('otpResendScenario').value = 'success';
     requestBlockedUntil = 0; clearInterval(requestCooldown);
     $('requestScenario').value = 'success';
-    entryFields.forEach(field => { $(field.input).value = ''; fieldError(field, null); });
+    entryFields.forEach(field => { $(field.input).value = ''; resetField(field); });
     refreshEntryButtons();
   } // valid Indian mobile numbers and any 6-digit OTP are accepted
-  $('resetBtn').onclick = () => { state.article = 0; state.signedIn = false; state.dismissed = false; hideDialogs(); setMethod('mobile'); prefillDemo(); document.querySelectorAll('.js-consent').forEach(c => c.checked = true); $('toast').classList.remove('show'); window.scrollTo({ top: 0 }); armReveal(); render(); };
+  $('resetBtn').onclick = () => { state.article = 0; state.signedIn = false; state.dismissed = false; hideDialogs(); setMethod('mobile'); prefillDemo(); document.querySelectorAll('.js-consent').forEach(c => c.checked = true); dismissToast(); window.scrollTo({ top: 0 }); armReveal(); render(); };
   // Prototype shortcut: jump straight to the locked inline login wall.
   $('wallJumpBtn').onclick = () => { state.signedIn = false; state.dismissed = false; state.article = FREE_LIMIT; state.revealed = true; hideDialogs(); render(); $('articleWall').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   document.addEventListener('keydown', e => {
