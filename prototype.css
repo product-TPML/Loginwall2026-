@@ -116,6 +116,8 @@ body[data-brand="pv"] .login .splash img.blogo { width: 200px; }   /* wordmark: 
 .login .panel .scroll { padding: 36px 34px 20px; display: flex; flex-direction: column; justify-content: center; }
 .login .ptitle { font-size: 26px; text-align: left; margin: 0 0 9px; line-height: 1.35; }
 .auth-intro { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 28px; }
+/* Headings split by setHeading() in JS: lines break between sentences, and a sentence only wraps when it can't fit on one line */
+h2 .sentence { display: inline-block; }
 .tabs { display: none; }
 .phone-row, .text-field, .continue { border-radius: 6px; }
 .phone-row:focus-within, .text-field:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }

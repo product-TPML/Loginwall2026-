@@ -2,7 +2,7 @@
 
 > **Local update — 2026-12-04:** Technical errors now use compact persistent toasts with text-only Retry for network, timeout, service and resend failures. Retry preserves entered details and shows loading. Success toasts close after five seconds. GitHub Pages publishes `main` at https://product-tpml.github.io/Loginwall2026-/.
 
-> **Local update — 2026-12-03:** Applied `login-otp-improvements` through `d122184`, except the DH heading change. The wall and phone login heading remain "Log in for unlimited free access" as requested. Other wording, behaviour and colour changes are retained.
+> **Local update — 2026-12-03:** Applied `login-otp-improvements` through `d122184`, except the DH heading change. The wall and phone login heading remained "Log in for unlimited free access" as requested. It was changed on 2026-12-07 (see section 8). Other wording, behaviour and colour changes are retained.
 
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
@@ -168,6 +168,7 @@ Search for these names. Line numbers would go out of date quickly.
 | Number of free articles | `FREE_LIMIT` in JS |
 | Most English or Kannada text | `copy.dh` / `copy.pv` in JS |
 | Magazine-specific text | `copy.sudha` / `copy.mayura` in JS |
+| Wall and login headings | `wall_title` and `auth_title_*` in `copy`. `setHeading()` shows them, keeping each sentence on one line where it fits |
 | Phone, email and OTP request errors | `fieldMessage()` |
 | OTP verification and resend errors | `otpMessage()` |
 | Validation | `parsePhone()` (removes prefixes), `normalizePhone()` (10-digit limit), `checkPhone()` (live phone checks and timer, with `LENGTH_CHECK_FROM` and `LENGTH_CHECK_DELAY`), `resetField()`, `validEmail()`, `cleanEmail()` (spaces). Extra typed digits and pasting are handled in the `entryFields` listeners |
@@ -190,7 +191,8 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261202-3`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261207-1`. Without this, people may see an old cached file.
+- **Use `setHeading()` for the wall and login headings:** setting `textContent` directly removes the sentence spans, and two-sentence headings can then break after "Log in".
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
 - **Keep the two phone error rows separate:** the 10-digit error always uses the second row, so screen readers only announce the row that changed.
@@ -226,7 +228,7 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | Q-03 | Where should Terms and Privacy Policy links appear? | People who use mobile OTP or Google from the inline wall never see them | Open |
 | Q-04 | Should V5 ask for marketing consent? | Its checkbox is hidden, but still ticked in the page code | Open |
 | Q-05 | What is the approved marketing consent text? | DH's wall and modal mention product and offer updates. The Kannada wall instead mentions products and ways to support and enjoy the journalism, while its modal mentions products and offers | Open |
-| Q-06 | Should the DH and Kannada wall headings match? | DH says "Log in for unlimited free access". The Kannada heading means roughly "There's more to the story" | Open |
+| Q-06 | Should the DH and Kannada wall headings match? | DH said "Log in for unlimited free access". The Kannada heading meant roughly "There's more to the story" | Yes. All brands use "Your next story awaits. Log in now." from 2026-12-07. The Kannada version is a draft (see I-12) |
 | Q-07 | Which login, OTP and article limits should production use? | The limits in section 4 are only for the prototype | Open |
 
 ### Issues to review
@@ -244,6 +246,7 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | I-09 | With the 40% login image tint, "SINCE" text on mobile is below the 4.5:1 contrast guideline for DH (3.9:1) and PV (4.3:1). Making the gradient slightly darker would help without changing the tint | `.login .splash::before` in `prototype.css` | Open |
 | I-10 | The Kannada starting digit, 10-digit and email errors are drafts and need an editor's review | `phoneInvalid`, `phoneLength` and `emailInvalid` in `fieldMessage()` | Open |
 | I-11 | On the dark wall, the disabled **Get OTP** button is hard to see, especially for Sudha and Mayura | `#wallSendOtp:disabled` in `prototype.css` | Open |
+| I-12 | The Kannada wall and login heading, "ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ. ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.", is a draft and needs the editorial teams' review. Affects PV, Sudha and Mayura. On phones, the wide PV and Mayura logos leave about 120–190px beside the wall heading, so it takes 3–4 lines (5 at 320px wide). A shorter version would fit in fewer lines | `copy.pv.wall_title`, `copy.pv.auth_title_mobile` | Open |
 
 ## 7. Outdated docs and comments
 
@@ -268,7 +271,9 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-_Nothing yet_
+- **2026-12-07:** Changed the wall and mobile login heading to "Your next story awaits. Log in now." for all brands. The Kannada version for Prajavani, Sudha and Mayura is "ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ. ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.", a draft for the editorial teams to check. Removed the intro line from the OTP step, in English ("One quick step, and you’re back to trusted journalism.") and Kannada. The intro is now hidden on that step, so the "Enter the 6-digit code…" line sits right under the title with the same spacing the intro had. The wall and popup headings now break between sentences (`setHeading()` in JS, `h2 .sentence` in CSS), so "Log in now." is never split. (Related: Q-06, I-12)
+  - Affects: the article wall and login popup for all brands, on desktop and mobile
+  - Checked: in headless Chrome, for all four brands at 1280, 390 and 360px wide, plus phone widths from 320 to 430px. Not tested on a real phone. Details are in the commit message
 
 ### Commit history
 
@@ -315,6 +320,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-12-01 | Keep spaces in the middle of pasted emails and show an error on **Get OTP**. Reject one-character and number-only endings, and parts that are too long | Joining separate words could create a valid-looking email. Proposed and agreed before the change | Product (user approval) | |
 | 2026-12-01 | Disable **Get OTP** until its field has at least one character. This replaces the 2026-11-30 decision to keep **Get OTP** enabled; **Verify & Continue** hasn't changed | Reason not recorded | Product (user request) | I-11 |
 | 2026-12-02 | Disable **Verify & Continue** until at least one OTP digit is entered. This replaces the rest of the 2026-11-30 decision to keep it enabled | Reason not recorded | Product (user request) | |
+| 2026-12-07 | Use "Your next story awaits. Log in now." as the wall and login heading for all brands, with a draft Kannada version. Remove the intro line from the OTP step | Final wording agreed. The editorial teams will check the Kannada draft | Product (user request) | Q-06, I-12 |
 
 ## 9. Keeping this file current
 

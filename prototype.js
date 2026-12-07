@@ -27,7 +27,7 @@
       deck: 'A new captain. A new generation. India’s young squad looks ahead to its next chapter.',
       byline: 'By Sidney Kiran &nbsp;·&nbsp; Updated 03 Nov 2026, 09:38 IST',
       hero_label: 'THE NEXT INNINGS', hero_cap: 'CRICKET · INDIA IN ENGLAND',
-      free_account: 'FREE ACCOUNT', wall_title: 'Log in for unlimited free access',
+      free_account: 'FREE ACCOUNT', wall_title: 'Your next story awaits. Log in now.',
       wall_lede: 'You’ve read your {n} free articles. Enter your mobile number to keep reading {brand} - free.',
       wall_lede_login: 'You’ve read your {n} free articles. Log in to keep reading {brand} — free.',
       mobile_number: 'Mobile number', ph_mobile: 'Enter mobile number', err_phone: 'Enter a valid 10-digit mobile number',
@@ -43,12 +43,11 @@
       since: 'SINCE 1948',
       statement: 'Journalism that holds power to account.',
       statement_sub: '',
-      auth_title_mobile: 'Log in for unlimited free access', auth_title_email: 'Continue with email',
+      auth_title_mobile: 'Your next story awaits. Log in now.', auth_title_email: 'Continue with email',
       auth_title_otp_phone: 'Check your phone', auth_title_otp_inbox: 'Check your inbox',
       auth_intro_mobile: '',
       ctx_wall: '',
       auth_intro_email: '',
-      auth_intro_otp: 'One quick step, and you’re back to trusted journalism.',
       tab_mobile: 'Mobile', otp_hint: 'We\'ll send you a 6-digit code to verify your number.', email_hint: 'We\'ll send you a 6-digit code to verify your email.',
       email_address: 'Email address', ph_email: 'Enter email id', err_email: 'Enter a valid email address',
       send_code: 'Get OTP', use_mobile: 'Use mobile number instead', other_ways: 'other ways to log in',
@@ -73,7 +72,7 @@
       deck: 'ಹೊಸ ನಾಯಕ. ಹೊಸ ಪೀಳಿಗೆ. ಭಾರತದ ಯುವ ತಂಡ ಮುಂದಿನ ಅಧ್ಯಾಯದತ್ತ ದೃಷ್ಟಿ ನೆಟ್ಟಿದೆ.',
       byline: 'ಸಿಡ್ನಿ ಕಿರಣ್ ಅವರಿಂದ &nbsp;·&nbsp; ನವೀಕರಣ 03 ನವೆಂ 2026, 09:38 IST',
       hero_label: 'ಮುಂದಿನ ಇನ್ನಿಂಗ್ಸ್', hero_cap: 'ಕ್ರಿಕೆಟ್ · ಇಂಗ್ಲೆಂಡ್‌ನಲ್ಲಿ ಭಾರತ',
-      free_account: 'ಉಚಿತ ಖಾತೆ', wall_title: 'ಕಥೆಯಲ್ಲಿ ಇನ್ನಷ್ಟಿದೆ.',
+      free_account: 'ಉಚಿತ ಖಾತೆ', wall_title: 'ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ. ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.',
       wall_lede: 'ನೀವು ನಿಮ್ಮ {n} ಉಚಿತ ಲೇಖನಗಳನ್ನು ಓದಿದ್ದೀರಿ. {brand} ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ — ಉಚಿತ.',
       wall_lede_login: 'ನೀವು ನಿಮ್ಮ {n} ಉಚಿತ ಲೇಖನಗಳನ್ನು ಓದಿದ್ದೀರಿ. {brand} ಓದುವುದನ್ನು ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ — ಉಚಿತ.',
       mobile_number: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', ph_mobile: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ', err_phone: 'ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',
@@ -89,12 +88,11 @@
       since: '1948 ರಿಂದ',
       statement: 'ಅಧಿಕಾರಸ್ಥರನ್ನು ಹೊಣೆಗಾರರನ್ನಾಗಿಸುವ ಪತ್ರಿಕೋದ್ಯಮ.',
       statement_sub: '',
-      auth_title_mobile: 'ಅಪರಿಮಿತ ಉಚಿತ ಪ್ರವೇಶಕ್ಕೆ ಲಾಗಿನ್ ಮಾಡಿ', auth_title_email: 'ಇಮೇಲ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ',
+      auth_title_mobile: 'ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ. ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.', auth_title_email: 'ಇಮೇಲ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ',
       auth_title_otp_phone: 'ನಿಮ್ಮ ಫೋನ್ ನೋಡಿ', auth_title_otp_inbox: 'ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ',
       auth_intro_mobile: '',
       ctx_wall: '',
       auth_intro_email: '',
-      auth_intro_otp: 'ಒಂದು ಪುಟ್ಟ ಹೆಜ್ಜೆ, ಮತ್ತೆ ಕಥೆಗೆ ಮರಳಿ.',
       tab_mobile: 'ಮೊಬೈಲ್', otp_hint: 'ನಿಮ್ಮ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಲು 6-ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.', email_hint: 'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಲು 6 ಅಂಕಿಗಳ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
       email_address: 'ಇಮೇಲ್ ವಿಳಾಸ', ph_email: 'ಇಮೇಲ್ ಐಡಿ ನಮೂದಿಸಿ', err_email: 'ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ',
       send_code: 'OTP ಪಡೆಯಿರಿ', use_mobile: 'ಬದಲಿಗೆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ', other_ways: 'ಲಾಗಿನ್ ಮಾಡಲು ಇತರ ಮಾರ್ಗಗಳು',
@@ -129,6 +127,20 @@
     document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = d[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = d[el.dataset.i18nPh]; if (v != null) el.placeholder = v; });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
+    setHeading($('wallTitle'), d.wall_title);
+  }
+  // Puts each sentence of a heading in its own span (`.sentence` in prototype.css), so
+  // "Your next story awaits. Log in now." wraps between the sentences, not after "Log in".
+  // A no-break space also keeps each sentence's last two words together, so a narrow
+  // column can't leave "ಮಾಡಿ." alone on a line.
+  function setHeading(el, text) {
+    const parts = text.split('. ');
+    el.replaceChildren(...parts.flatMap((part, i) => {
+      const span = document.createElement('span');
+      span.className = 'sentence';
+      span.textContent = (i < parts.length - 1 ? part + '.' : part).replace(/ (\S+)$/, '\u00a0$1');
+      return i ? [' ', span] : [span];
+    }));
   }
   let timer, toastTimer, opener;
   const pendingActions = new Map();
@@ -608,7 +620,8 @@
     $('mobileSwitch').classList.toggle('grid-hidden', method !== 'email');
     $('stepEnter').classList.remove('grid-hidden');
     $('stepOtp').classList.add('grid-hidden');
-    $('authTitle').textContent = method === 'mobile' ? L().auth_title_mobile : L().auth_title_email;
+    setHeading($('authTitle'), method === 'mobile' ? L().auth_title_mobile : L().auth_title_email);
+    $('authIntro').hidden = false;
     $('authIntro').textContent = (state.loginContext && L()[state.loginContext]) || (method === 'mobile' ? L().auth_intro_mobile : L().auth_intro_email);
     document.querySelectorAll('#loginOverlay .err-msg').forEach(el => el.classList.remove('show'));
     document.querySelectorAll('#loginOverlay .err').forEach(el => el.classList.remove('err'));
@@ -796,8 +809,9 @@
     document.querySelector('[data-i18n="otp_sent"]').textContent = state.method === 'email' ? (L().otp_sent_email || L().otp_sent) : L().otp_sent;
     $('stepEnter').classList.add('grid-hidden');
     $('stepOtp').classList.remove('grid-hidden');
-    $('authTitle').textContent = state.method === 'mobile' ? L().auth_title_otp_phone : L().auth_title_otp_inbox;
-    $('authIntro').textContent = L().auth_intro_otp;
+    setHeading($('authTitle'), state.method === 'mobile' ? L().auth_title_otp_phone : L().auth_title_otp_inbox);
+    // The OTP step has no intro line. Hiding it puts the code line right under the title.
+    $('authIntro').textContent = ''; $('authIntro').hidden = true;
     countdown(); inputs[0].focus({ preventScroll: true });
     updateLoginViewport(true);
   }
