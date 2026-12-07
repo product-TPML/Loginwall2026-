@@ -271,14 +271,13 @@ Newest first. Earlier entries are **summarised from Git commit messages**, and l
 
 ### Not yet committed
 
-- **2026-12-07:** Changed the wall and mobile login heading to "Your next story awaits. Log in now." for all brands. The Kannada version for Prajavani, Sudha and Mayura is "ನಿಮ್ಮ ಮುಂದಿನ ಕಥೆ ಕಾಯುತ್ತಿದೆ. ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.", a draft for the editorial teams to check. Removed the intro line from the OTP step, in English ("One quick step, and you’re back to trusted journalism.") and Kannada. The intro is now hidden on that step, so the "Enter the 6-digit code…" line sits right under the title with the same spacing the intro had. The wall and popup headings now break between sentences (`setHeading()` in JS, `h2 .sentence` in CSS), so "Log in now." is never split. (Related: Q-06, I-12)
-  - Affects: the article wall and login popup for all brands, on desktop and mobile
-  - Checked: in headless Chrome, for all four brands at 1280, 390 and 360px wide, plus phone widths from 320 to 430px. Not tested on a real phone. Details are in the commit message
+_Nothing yet_
 
 ### Commit history
 
 | Date | Changes | Commits |
 |---|---|---|
+| 2026-12-07 | Changed the wall and login heading to "Your next story awaits. Log in now." for all brands, with a draft Kannada version (I-12). Removed the OTP intro line. Headings now break between sentences. Testing notes are in the commit message | `bf024e0` |
 | 2026-12-02 | Changed DH's English heading again, to "Login / Sign up. Your next story awaits." Kannada text is unchanged. Testing notes are in the commit message | `950a4cb` |
 | 2026-12-02 | Changed DH's English heading to "Log in / Sign up to access unlimited free content", the mobile hint to "We'll send you…" and the OTP intro to "…back to trusted journalism." Kannada text is unchanged. Testing notes are in the commit message | `92c7d4e` |
 | 2026-12-02 | Disabled **Verify & Continue** until at least one OTP digit is entered. Testing notes are in the commit message | `0fa0138` |
