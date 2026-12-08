@@ -258,6 +258,13 @@ body[data-brand="pv"] .inline-wall[data-version="v2"] .illo-back img { width: 96
 #resendLink.btn-loading { min-width: 110px; min-height: 28px; }
 #resendLink.btn-loading::after { border-color: #d1d5db; border-top-color: var(--brand); }
 .otp-status { color: #167347; font-size: 13px; line-height: 1.6; margin: 10px 0 0; }
+.otp-support { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+.otp-support-title { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #374151; line-height: 1.5; }
+.otp-support-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.otp-support-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.otp-support-link:hover { background: color-mix(in srgb, var(--brand-tint), var(--brand) 12%); }
+.otp-support-link svg { flex: 0 0 auto; opacity: .9; }
+#otpSupportPhone svg { color: #25D366; opacity: 1; }
 .otp-demo { margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font: 11px/1.6 'Noto Sans', sans-serif; }
 .otp-demo summary { cursor: pointer; }
 .otp-demo label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }

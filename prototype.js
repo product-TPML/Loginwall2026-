@@ -54,6 +54,8 @@
       google_demo: 'Google sign-in is simulated in this prototype.', demo_continue: 'Continue as demo reader →',
       otp_sent: 'Enter the 6-digit code sent to', edit: 'Edit', err_otp: 'Enter the complete 6-digit code.',
       verify: 'Verify & Continue', resend_q: 'Didn’t get a code?', resend_in: 'Resend in {s}s', resend_code: 'Resend code',
+      support_title: 'Need help? Contact us',
+      support_phone: '+91 9035267305', support_email: 'support@deccanherald.com',
       demo_otp: 'Prototype only · No code is sent. Enter any 6 digits.',
       consent: 'Send me updates about our products and offers',
       wall_consent: 'Send me updates about our products and offers.',
@@ -99,6 +101,8 @@
       google_demo: 'ಈ ಪ್ರೊಟೊಟೈಪ್‌ನಲ್ಲಿ Google ಸೈನ್-ಇನ್ ಅನುಕರಣೆಯಾಗಿದೆ.', demo_continue: 'ಡೆಮೊ ಓದುಗರಾಗಿ ಮುಂದುವರಿಯಿರಿ →',
       otp_sent: 'ಈ ಸಂಖ್ಯೆಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ', otp_sent_email: 'ಈ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ', edit: 'ಬದಲಿಸಿ', err_otp: 'ಪೂರ್ಣ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ.',
       verify: 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮುಂದುವರಿಯಿರಿ', resend_q: 'ಕೋಡ್ ಸಿಗಲಿಲ್ಲವೇ?', resend_in: '{s} ಸೆ.ನಲ್ಲಿ ಮರುಕಳುಹಿಸಿ', resend_code: 'ಕೋಡ್ ಮರುಕಳುಹಿಸಿ',
+      support_title: 'ಸಹಾಯ ಬೇಕೇ? ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ',
+      support_phone: '+91 9035267304', support_email: 'support@prajavani.net',
       demo_otp: 'ಪ್ರೊಟೊಟೈಪ್ ಮಾತ್ರ · ಯಾವ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಯಾವುದೇ 6 ಅಂಕಿ ನಮೂದಿಸಿ.',
       consent: 'ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಕೊಡುಗೆಗಳ ಬಗ್ಗೆ ನನಗೆ ಮಾಹಿತಿ ಕಳುಹಿಸಿ',
       wall_consent: 'ನಮ್ಮ ಉತ್ಪನ್ನಗಳು ಹಾಗೂ ನಮ್ಮ ಪತ್ರಿಕೋದ್ಯಮವನ್ನು ಬೆಂಬಲಿಸಲು ಮತ್ತು ಆನಂದಿಸಲು ಇರುವ ಮಾರ್ಗಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.',
@@ -775,6 +779,17 @@
     ['verifyOtp', 'resendLink'].forEach(id => $(id).setAttribute('aria-busy', String(pendingActions.has($(id)))));
     renderOtpError('otpErr', otpErrorKey);
     renderOtpError('otpResendErr', resendErrorKey);
+    renderOtpSupport();
+  }
+  // Static support line shown below Verify so a reader always has the brand's
+  // contact in reach. Re-read from L() each time so it stays correct across
+  // brand/language switches.
+  function renderOtpSupport() {
+    const d = L(), phone = d.support_phone, email = d.support_email;
+    $('otpSupport').querySelector('.otp-support-title').textContent = d.support_title;
+    const emailLink = $('otpSupportEmail'), phoneLink = $('otpSupportPhone');
+    emailLink.href = 'mailto:' + email; emailLink.querySelector('span').textContent = email;
+    phoneLink.href = 'https://wa.me/' + phone.replace(/\D/g, ''); phoneLink.querySelector('span').textContent = phone;
   }
   function codeEdited() {
     dismissTechnicalToast();
