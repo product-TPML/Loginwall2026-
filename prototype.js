@@ -790,7 +790,22 @@
     const emailLink = $('otpSupportEmail'), phoneLink = $('otpSupportPhone');
     emailLink.href = 'mailto:' + email; emailLink.querySelector('span').textContent = email;
     phoneLink.href = 'https://wa.me/' + phone.replace(/\D/g, ''); phoneLink.querySelector('span').textContent = phone;
+    fitOtpSupport();
   }
+  // Keep the two contact pills on one row. If the full text (never truncated)
+  // doesn't fit, first drop the icons to reclaim space; if it still overflows,
+  // stack them vertically. Re-measured on render and resize.
+  function fitOtpSupport() {
+    const row = $('otpSupport').querySelector('.otp-support-row');
+    if (!row) return;
+    row.classList.remove('is-noicons', 'is-stacked');
+    const fits = () => row.scrollWidth <= row.clientWidth;
+    if (row.clientWidth === 0 || fits()) return; // hidden or already fine
+    row.classList.add('is-noicons');
+    if (fits()) return;
+    row.classList.add('is-stacked');
+  }
+  window.addEventListener('resize', fitOtpSupport);
   function codeEdited() {
     dismissTechnicalToast();
     if (!['verifyLimit', 'expired'].includes(otpErrorKey)) otpErrorKey = null;
