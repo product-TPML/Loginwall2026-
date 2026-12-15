@@ -1,13 +1,21 @@
 # Architecture
 
-Browser-local login-wall prototype (no build step, no backend).
+Browser-local login-wall prototype (no build step, no backend). On 2026-12-15 the header-login popup was split out into the `Login flow` folder; this folder keeps the wall journey. The structure didn't change.
 
-- `index.html` – markup for the article page, inline login wall, desktop popup and mobile bottom sheet.
-- `prototype.css` – styling; login becomes a bottom sheet at widths <= 720px.
-- `prototype.js` – state, i18n strings (English/Kannada), simulated mobile/email OTP and Google flows.
-- `assets/` – images and logos.
+- `index.html` – markup for the prototype controls, header, article page, counter banner, inline login wall, login popup (desktop dialog / mobile bottom sheet) and toast, plus base CSS and brand colours.
+- `prototype.css` – later style overrides: wall versions, mobile layout, light theme, carousel and magazine styles; the login popup becomes a bottom sheet at widths <= 720px.
+- `prototype.js` – one self-contained script: state, English/Kannada text, rendering, article sequence, field validation, simulated mobile/email OTP and Google flows.
+- `assets/` – logos, heritage photos, magazine covers, error icons and Prajavani fonts.
 
-## Recent change
-- Marketing-consent checkbox copy changed to "Receive information on our products and ways to support and enjoy our journalism." (EN + KN strings in `prototype.js`, fallback text in `index.html`). Terms line no longer mentions offer updates, so it matches the checkbox. Copy only; no structural change.
-- Removed all `letter-spacing` declarations from `prototype.css` and `index.html` (typography only; no structural change).
-- Login subtitle is now the neutral "One quick login for all our publications." (no free/paid claim). `login(source)` in `prototype.js` takes an i18n key (`ctx_wall`) that sets the context line under the login title; entry points (counter, nudge, wall, header, locked next-article) map to sources in `loginSources`. No source falls back to the generic method intro. Mobile splash now shows the subtitle.
+## Entry points
+
+Login starts only from the wall journey:
+
+- **Inline wall** (article four): mobile **Get OTP** opens the popup at the OTP step; **Email** opens it at the email step; **Google** logs in; V2/V3's **Log in** button opens it at the mobile step.
+- **Counter banner**: its **Log in** button opens the popup at the mobile step.
+- `loginSources` maps the banner and wall buttons to `login('ctx_wall')`. There's no header button.
+- Once article four is locked, `next()` calls `goToWall()`, so **Read next article** and related cards scroll back to the wall instead of opening login.
+
+## Shared with the login flow prototype
+
+Validation (`checkPhone()`, `requestOtp()`, `validEmail()` and related functions) and the popup/OTP logic are the same code as in `Login flow`. Keep them in step when either changes.

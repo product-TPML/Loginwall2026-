@@ -20,7 +20,6 @@ button { transition: background .15s, transform .15s; }
 .site-header { position: relative; }
 .site-header .bar { padding: 20px 28px; min-height: 93px; }
 .logo { margin-right: 28px; }
-.header-login { margin-left: auto; border: 1px solid #ffffff90; background: transparent; color: white; padding: 9px 19px; border-radius: 5px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
 .wrap { max-width: 850px; padding-top: 34px; padding-bottom: 180px; }
 .crumbs { margin-bottom: 24px; }
 h1.title { font-size: 39px; line-height: 1.25; }

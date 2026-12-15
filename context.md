@@ -4,9 +4,11 @@
 
 > **Local update — 2026-12-03:** Applied `login-otp-improvements` through `d122184`, except the DH heading change. The wall and phone login heading remained "Log in for unlimited free access" as requested. It was changed on 2026-12-07 (see section 8). Other wording, behaviour and colour changes are retained.
 
+> **Split on 2026-12-15:** the header-login popup was split out into the `Login flow` folder (cloned at `870a4ee` with full history). This folder is now the **login wall journey only**: there's no header **Log in** button, and login starts from the wall or the counter banner. Validation and popup/OTP behaviour were identical in both at the split.
+
 > **Start here.** This file covers what the prototype does now, where things are in the code, what has changed and what's next.
 >
-> **Last checked against the code:** 2026-12-02, at commit `950a4cb`. The whole codebase was read through. Only the changes to the login and OTP buttons, phone number limit and live validation, email validation, OTP entry, login image tint, and Sudha and Mayura colours were tested in a browser (headless Chrome), not on a real phone.
+> **Last checked against the code:** 2026-12-15, at the split commit (see section 8). The entry points, article sequence and validation were tested in headless Chrome: 28 flow checks, plus 28 validation scenarios on the wall field and the popup (opened from the banner) that matched the pre-split code exactly. Not tested on a real phone.
 >
 > **If documents disagree:** trust the code first, then this file, then `README.md` and `architechture.md`. Known mismatches are listed in [section 7](#7-outdated-docs-and-comments).
 
@@ -16,13 +18,13 @@
 
 ## 1. Overview
 
-A clickable prototype of a login wall for four publications: **Deccan Herald (DH)**, **Prajavani (PV)**, **Sudha** and **Mayura**. Guests can read three free articles. The fourth shows a preview, then an inline login wall.
+A clickable prototype of a login wall for four publications: **Deccan Herald (DH)**, **Prajavani (PV)**, **Sudha** and **Mayura**. Guests can read three free articles. The fourth shows a preview, then an inline login wall. Login starts only from the wall or the counter banner; the plain header-login popup is in the separate `Login flow` folder.
 
 - **Built with:** plain HTML, CSS and JavaScript, with no build step, dependencies or backend.
 - **To run it:** open `index.html` in a browser. Some fonts load from Google Fonts, so they need an internet connection. The Prajavani fonts are included in the repo.
 - **Simulated:** OTP sending and checking, Google sign-in, network errors and request limits. The prototype code doesn't save data or send form data anywhere, and refreshing resets everything.
 - **Not secure:** the wall only hides content in the browser. Don't use it as real login or access control.
-- **Hosting:** the commit history and `.nojekyll` point to GitHub Pages. The live URL isn't recorded in the repo: _add it here_.
+- **Hosting:** GitHub Pages publishes `main` at https://product-tpml.github.io/Loginwall2026-/.
 
 ## 2. Walkthrough
 
@@ -39,8 +41,8 @@ A clickable prototype of a login wall for four publications: **Deccan Herald (DH
    | 3 | "Last free article" |
    | 4 | No counter. The intro and first body paragraph show, followed by the inline wall |
 
-4. Log in from the wall, or open the login modal from the header, counter or locked **next article** button. Related cards also open it once the wall is showing.
-5. After login, the full article appears, the counter and wall disappear, and a confirmation message shows. The header changes to "My account ✓".
+4. Log in from the wall, or open the login modal from the counter's **Log in** button. There's no header **Log in** button. Once the wall is showing, the **next article** button and related cards scroll back to the wall and focus its first field (or its **Log in** button on V2/V3); they don't open the modal.
+5. After login, the full article appears, the counter and wall disappear, and a confirmation message shows. The stage label in the controls changes to "Signed in · Full access".
 
 Closing the modal without logging in leaves article 4 locked.
 
@@ -51,7 +53,9 @@ Closing the modal without logging in leaves article 4 locked.
 | Inline wall | Enter mobile number, then **Get OTP** | Opens the modal at the OTP step |
 | Inline wall | **Email** | Opens the modal at the email step |
 | Inline wall or modal | **Google** | Logs in immediately (simulated) |
-| Header, counter or locked article link | Open login | Opens the modal at the mobile number step |
+| Inline wall (V2/V3) | **Log in** | Opens the modal at the mobile number step |
+| Counter banner | **Log in** | Opens the modal at the mobile number step |
+| Locked **next article** button or related card | Select | Scrolls to the wall and focuses it. Doesn't open the modal |
 
 The modal is a popup on desktop and a bottom sheet at **720px wide or less**. Close it with ×, Escape or a click on the backdrop. On mobile, you can also drag the handle down.
 
@@ -73,6 +77,7 @@ Each simulated error applies to **one attempt**, then resets. Use **123456** as 
 - [ ] Go from article 1 to the wall, log in with mobile, and check that the full article appears
 - [ ] Log in with email and with Google
 - [ ] Close the modal without logging in, and check that the article stays locked
+- [ ] On the locked article, check **next article** and a related card scroll to the wall without opening the modal, and that there's no header **Log in** button
 - [ ] Check an invalid phone number, an invalid email and a wrong OTP
 - [ ] Check OTP expiry, resend, and the request and verification limits
 - [ ] Repeat the affected steps for all four brands, checking Kannada text wrapping
@@ -156,8 +161,8 @@ These are the **prototype's rules**, not confirmed production requirements.
 | `prototype.css` | Later style overrides: versions, mobile layout, light theme, carousel and magazine styles |
 | `prototype.js` | All text and behaviour, in one self-contained script |
 | `assets/` | Logos, heritage photos, magazine covers, error icons and Prajavani fonts |
-| `README.md` | Feature and demo notes, partly outdated |
-| `architechture.md` | Short architecture and change notes, partly outdated (the filename is misspelled) |
+| `README.md` | Feature and demo notes |
+| `architechture.md` | Short architecture notes and login entry points (the filename is misspelled; kept so links still work) |
 
 ### Where to make common changes
 
@@ -179,9 +184,9 @@ Search for these names. Line numbers would go out of date quickly.
 | OTP cursor and entry order | `entryBox()`, `focusEntry()`, `setCode()`, the `#otpBoxes` `mousedown` handler, OTP `onfocus` handlers and `tabIndex` in `refreshOtpControls()` |
 | Enabling or disabling buttons | `refreshEntryButtons()`, `refreshOtpControls()` |
 | What appears on the page | `state`, `locked()`, `render()` |
-| Moving between articles | `next()` |
+| Moving between articles | `next()`. Once locked, it calls `goToWall()` instead of opening login |
 | Opening and closing the modal | `login()`, `show()`, `hideDialogs()` |
-| Text based on where login was opened | `loginSources`, `login(source)`, `ctx_wall` (currently blank) |
+| Login entry points and their text | `loginSources` (counter banner and wall **Log in** buttons only), `login(source)`, `ctx_wall` (currently blank). The wall's own form uses `wallSendOtp`, `wallEmail` and `wallGoogle*` handlers |
 | Mobile keyboard and scrolling | `updateLoginViewport()` and `#loginOverlay` in CSS |
 | When the counter appears | `onScroll()`, `armReveal()`, `revealCounter()` |
 | Brand name in the header, language and logo | `brandMeta` in JS |
@@ -191,7 +196,7 @@ Search for these names. Line numbers would go out of date quickly.
 
 ### Before you edit
 
-- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261207-1`. Without this, people may see an old cached file.
+- **Update the cache version:** when you change `prototype.css` or `prototype.js`, update `?v=...` on its link in `index.html`. Both currently use `20261215-2`. Without this, people may see an old cached file.
 - **Use `setHeading()` for the wall and login headings:** setting `textContent` directly removes the sentence spans, and two-sentence headings can then break after "Log in".
 - **Keep the `mousedown` handler on the Get OTP and Verify buttons:** it keeps focus in the field while the button is pressed. Without it, an error can appear and move the button before the click registers.
 - **Keep the press tracking (`pressing`, `endPress()`):** new phone errors wait until a click or tap ends, so they can't move a button before the click registers. On touch, `pointerup` comes before `mousedown` and `click`, so don't show errors on `pointerup`.
@@ -205,7 +210,8 @@ Search for these names. Line numbers would go out of date quickly.
 - **Check for CSS overrides:** `prototype.css` loads after the styles in `index.html`, and has later overrides of its own. Check the whole file, especially the shared alignment and desktop carousel rules.
 - **Update text in both languages:** most text is in `copy`, but some is in the error functions, `render()` or the HTML. Text in HTML elements with `data-i18n*` is normally replaced when the page loads.
 - **Adding a brand:** update `copy`, `brandMeta`, the brand button, colours, both logo files, images and brand-specific CSS.
-- **Adding a version:** update the button, the version CSS and, if it has a mobile form, `formVersion`.
+- **Adding a version:** update the button, the version CSS and, if it has a mobile form, `formVersion`. If it has a login button instead, check `goToWall()` focuses the right control.
+- **Keeping both prototypes in step:** validation and popup/OTP code is the same as in `Login flow`. If you change it here, decide whether that prototype needs the same change.
 
 ## 6. Plans and open items
 
@@ -242,7 +248,7 @@ Use IDs like `P-01`. **Status:** Proposed · Planned · In progress · In review
 | I-05 | Mayura repeats two covers across four image slots | Mayura rules in `prototype.css` | Open |
 | I-06 | Heritage photos are preloaded for every brand, but magazine covers aren't | `index.html` `<head>` | Open |
 | I-07 | `legacy.jpg` isn't used and is identical to `floor.jpg` (about 516 KB each) | `assets/heritage/` | Open |
-| I-08 | Some older text is no longer used, including `err_phone` (the old 10-digit error), `demo_otp`, `google_demo`, `already_member`, `foot` and `splash_tag` | `copy` in JS | Open |
+| I-08 | Some older text is no longer used, including `err_phone` (the old 10-digit error), `demo_otp`, `google_demo`, `already_member`, `foot`, `splash_tag` and, since the header button was removed, `my_account` | `copy` in JS | Open |
 | I-09 | With the 40% login image tint, "SINCE" text on mobile is below the 4.5:1 contrast guideline for DH (3.9:1) and PV (4.3:1). Making the gradient slightly darker would help without changing the tint | `.login .splash::before` in `prototype.css` | Open |
 | I-10 | The Kannada starting digit, 10-digit and email errors are drafts and need an editor's review | `phoneInvalid`, `phoneLength` and `emailInvalid` in `fieldMessage()` | Open |
 | I-11 | On the dark wall, the disabled **Get OTP** button is hard to see, especially for Sudha and Mayura | `#wallSendOtp:disabled` in `prototype.css` | Open |
@@ -254,13 +260,6 @@ These haven't been changed. Remove each row once its source is fixed.
 
 | Source | What it says | What the code does |
 |---|---|---|
-| README | You can switch between V1, V2 and V3, and V1 includes benefits | There are five versions, but only V1 is visible. V1 has no benefits panel |
-| README | You can switch between DH and PV | Sudha and Mayura are also available |
-| README | The first article shows two articles remaining in a bottom sheet | The counter says three, and only appears after scrolling. It's a floating bar on desktop and a full-width bottom bar on mobile |
-| README | Google sign-in is clearly shown as simulated | Google logs in immediately, with no on-screen note that it's simulated |
-| `architechture.md` | Marketing text was updated in English and Kannada | The English text has since changed. The earlier wording remains only on the Kannada wall |
-| `architechture.md` | The subtitle is "One quick login for all our publications.", with extra text based on where login was opened | That subtitle is gone, and `ctx_wall` is blank |
-| `architechture.md` | All `letter-spacing` was removed | The desktop carousel's "since" text uses it again |
 | Comment by `prefillDemo()` in JS | Any 6-digit OTP works | Only `123456` works. The function clears fields; it doesn't fill them |
 | Comment above `revealCounter()` in JS | The counter also appears after a set time | It only appears after scrolling |
 | V1 and V4 comments in CSS | The labels use the old version numbers | The V1 rules are labelled V4, and the V4 mobile rules are labelled V1, because the versions were swapped |
@@ -277,7 +276,8 @@ _Nothing yet_
 
 | Date | Changes | Commits |
 |---|---|---|
-| 2026-12-15 | Changed when the 10-digit error appears: only on **Get OTP**, on leaving the field with 1–9 digits, or when a digit is deleted from a full number, not 3 seconds after the 6th digit. It stays until there are 10 digits again; emptying the field resets it. Applies to the popup and wall fields, all brands. Tested in headless Chrome (23 cases), plus 28 scenarios that gave identical results on the popup and wall fields; not on a real phone | _add hash_ |
+| 2026-12-15 | **Split out the header-login popup** into the `Login flow` folder (cloned at `870a4ee`). This folder is now the wall journey only: removed the header **Log in** button; once article 4 is locked, **next article** and related cards scroll to the wall (`goToWall()`) instead of opening the modal. The counter's **Log in** button, wall versions, validation and popup/OTP behaviour are unchanged. Rewrote the README and architecture notes, which fixes their outdated rows in section 7. Tested in headless Chrome: 28 flow checks, and 28 validation scenarios identical to the pre-split code on the wall field and the popup; not on a real phone | _add hash_ |
+| 2026-12-15 | Changed when the 10-digit error appears: only on **Get OTP**, on leaving the field with 1–9 digits, or when a digit is deleted from a full number, not 3 seconds after the 6th digit. It stays until there are 10 digits again; emptying the field resets it. Applies to the popup and wall fields, all brands. Tested in headless Chrome (23 cases), plus 28 scenarios that gave identical results on the popup and wall fields; not on a real phone | `870a4ee` |
 | 2026-12-07 | Changed the wall and login heading to "Your next story awaits. Log in now." for all brands, with a draft Kannada version (I-12). Removed the OTP intro line. Headings now break between sentences. Testing notes are in the commit message | `bf024e0` |
 | 2026-12-02 | Changed DH's English heading again, to "Login / Sign up. Your next story awaits." Kannada text is unchanged. Testing notes are in the commit message | `950a4cb` |
 | 2026-12-02 | Changed DH's English heading to "Log in / Sign up to access unlimited free content", the mobile hint to "We'll send you…" and the OTP intro to "…back to trusted journalism." Kannada text is unchanged. Testing notes are in the commit message | `92c7d4e` |
@@ -322,6 +322,7 @@ Record agreed decisions and the reasons for them. Commit messages alone don't co
 | 2026-12-02 | Disable **Verify & Continue** until at least one OTP digit is entered. This replaces the rest of the 2026-11-30 decision to keep it enabled | Reason not recorded | Product (user request) | |
 | 2026-12-07 | Use "Your next story awaits. Log in now." as the wall and login heading for all brands, with a draft Kannada version. Remove the intro line from the OTP step | Final wording agreed. The editorial teams will check the Kannada draft | Product (user request) | Q-06, I-12 |
 | 2026-12-15 | Show the 10-digit error only when **Get OTP** is selected or the field is left with fewer than 10 digits, or when a digit is deleted from a full 10-digit number. Keep it until the number has 10 digits again; emptying the field resets it. This replaces the 2026-12-01 decision on the 3-second wait. Leaving the field was briefly removed as a trigger, then restored on request | Reason not recorded | Product (user request) | |
+| 2026-12-15 | Split the prototype into two folders: `Login flow` (header **Log in** only; no counter, wall or next article) and this folder (wall journey only). Here: remove the header **Log in** button, keep the counter's **Log in** button as it is, and once article 4 is locked make **next article** and related cards scroll to the wall instead of opening login. Keep the full git history in both | Review the plain login and the paywall login separately, with login in this folder starting from the wall. Validation and popup/OTP behaviour stay the same in both | Product (user request) | |
 
 ## 9. Keeping this file current
 

@@ -471,8 +471,6 @@
     $('wallLede').textContent = (formVersion ? d.wall_lede : d.wall_lede_login).replace('{brand}', d.brand_name).replace('{n}', FREE_LIMIT);
     $('perkList').innerHTML = d.perks.map(p => `<li><span aria-hidden="true">✓</span><span>${p}</span></li>`).join('');
     $('relatedGrid').innerHTML = (kn ? kannadaHeadlines : headlines).slice(1).map(h => `<button class="rel-card" data-next="1"><div class="thumb"></div><div class="t">${h}</div></button>`).join('');
-    $('headerLogin').textContent = state.signedIn ? d.my_account : d.login;
-    $('headerLogin').disabled = state.signedIn;
     const remaining = Math.max(FREE_LIMIT - state.article, 0);
     const current = Math.min(state.article + 1, FREE_LIMIT); // which free read we're on (1-based)
     $('counterCopy').textContent = remaining === 1 ? d.counter_last : `${remaining} ${d.counter_left}`;
@@ -629,8 +627,14 @@
   // `source` picks the context line shown under the title (a key into the i18n strings); omit for the generic login.
   function login(source) { state.loginContext = source || null; setMethod('mobile'); show('loginOverlay'); }
   function closeLogin() { hideDialogs(true); }
+  // Login starts only from the wall (or the banner), so once locked, "next article" links lead back to the wall.
+  function goToWall() {
+    $('articleWall').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const first = $('wallLogin').hidden ? $('wallPhone') : $('wallLogin');
+    first.focus({ preventScroll: true });
+  }
   function next() {
-    if (locked()) { login('ctx_wall'); return; }
+    if (locked()) { goToWall(); return; }
     state.article++;
     state.dismissed = false;
     armReveal(); // each article re-earns the counter (matches real per-page loads)
@@ -642,7 +646,7 @@
   $('versionSeg').onclick = e => { const b = e.target.closest('[data-version]'); if (b) { state.version = b.dataset.version; render(); } };
   $('nextBtn').onclick = next;
   $('relatedGrid').onclick = e => { if (e.target.closest('[data-next]')) next(); };
-  const loginSources = { counterLogin: 'ctx_wall', headerLogin: null, wallLogin: 'ctx_wall' };
+  const loginSources = { counterLogin: 'ctx_wall', wallLogin: 'ctx_wall' };
   Object.keys(loginSources).forEach(id => $(id).onclick = () => login(loginSources[id]));
   // Inline phone capture on the article-4 wall -> opens the focused modal straight on the OTP step.
   function openOtpStep(method, value, target) {
