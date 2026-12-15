@@ -243,11 +243,9 @@
     $(field.row).classList.toggle('err', invalid);
     $(field.input).setAttribute('aria-invalid', String(invalid));
   }
-  // Clears errors and timers but keeps the entered value. A full number counts as already checked,
+  // Clears errors but keeps the entered value. A full number counts as already checked,
   // so deleting a digit (e.g. after Edit on the OTP screen) shows the length error straight away.
   function resetField(field) {
-    clearTimeout(field.lengthTimer);
-    field.lengthTimer = null;
     field.checks = [];
     field.value = $(field.input).value;
     field.lengthChecked = /^\d{10}$/.test(field.value);
@@ -306,23 +304,18 @@
     const phone = parsePhone(value);
     return (phone.startsWith('+') ? '+' : '') + phone.replace(/\D/g, '').slice(0, 10);
   }
-  const LENGTH_CHECK_FROM = 6, LENGTH_CHECK_DELAY = 3000;
-  // Updates a phone field's live checks. The first length check waits 3s from the 6th digit; typing
-  // doesn't restart the wait. Reaching 10 digits counts as that first check. `now` skips the wait
-  // (leaving the field or Get OTP). Emptying the field starts over.
-  function checkPhone(field, now = false) {
+  // Updates a phone field's live checks. The length error is switched on by Get OTP (`submit`) or
+  // leaving the field (`left`) with fewer than 10 digits, or by a full 10-digit number losing a digit.
+  // Once on, it shows whenever there are fewer than 10 digits; emptying the field starts over.
+  function checkPhone(field, { submit = false, left = false } = {}) {
     const value = field.value = $(field.input).value;
     const country = /^(?:\+|00)/.test(value);
     if (!value) field.lengthChecked = false;
-    else if (!country && (now || value.length === 10)) field.lengthChecked = true;
-    if (country || field.lengthChecked || value.length < LENGTH_CHECK_FROM) {
-      clearTimeout(field.lengthTimer);
-      field.lengthTimer = null;
-    } else field.lengthTimer ??= setTimeout(() => checkPhone(field, true), LENGTH_CHECK_DELAY);
+    else if (!country && (submit || left || value.length === 10)) field.lengthChecked = true;
     field.checks = [];
     if (country) {
       // While typing, "+" and "+9" could still become +91.
-      if (now || !/^\+9?$/.test(value)) field.checks.push('phoneCountry');
+      if (submit || left || !/^\+9?$/.test(value)) field.checks.push('phoneCountry');
     } else if (value) {
       if (!/^[6-9]/.test(value)) field.checks.push('phoneInvalid');
       if (field.lengthChecked && value.length !== 10) field.checks.push('phoneLength');
@@ -336,7 +329,7 @@
     if (Date.now() < requestBlockedUntil) { fieldError(field, 'rate'); return; }
     input.value = field.method === 'mobile' ? normalizePhone(input.value) : input.value.trim();
     const value = field.value = input.value;
-    if (field.method === 'mobile') checkPhone(field, true);
+    if (field.method === 'mobile') checkPhone(field, { submit: true });
     fieldError(field, field.method === 'mobile'
       ? (!value ? 'requiredPhone' : null)
       : (!value ? 'requiredEmail' : !validEmail(value) ? 'emailInvalid' : null));
@@ -411,7 +404,7 @@
     if (field.method === 'mobile') input.addEventListener('blur', () => {
       // Leave empty fields quiet; explain incomplete numbers after leaving them.
       if (input.disabled || !input.value) return;
-      checkPhone(field, true);
+      checkPhone(field, { left: true });
       refreshEntryButtons();
     });
     if (field.method === 'mobile') input.addEventListener('paste', e => {
